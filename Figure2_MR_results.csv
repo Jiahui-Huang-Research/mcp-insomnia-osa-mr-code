@@ -1,0 +1,17 @@
+direction_order,direction_id,direction_label,group_label,method_order,method,nsnp,beta,se,pvalue,interpretation,status_label,axis_min,axis_max
+1,MCP_Neale,MCP -> Neale insomnia proxy,Insomnia - MCP,1,IVW,13,-0.024302711675164887,0.09563231822932901,0.7993977879243003,No support in proxy,No support,-0.25,0.30
+1,MCP_Neale,MCP -> Neale insomnia proxy,Insomnia - MCP,2,MR-Egger,13,-0.03884683542618647,0.08952852472596398,0.6643577458627244,No support in proxy,No support,-0.25,0.30
+1,MCP_Neale,MCP -> Neale insomnia proxy,Insomnia - MCP,3,Weighted median,13,0.11287064716813444,0.05977933978285268,0.059009662536581596,No support in proxy,No support,-0.25,0.30
+1,MCP_Neale,MCP -> Neale insomnia proxy,Insomnia - MCP,4,Weighted mode,13,0.1127619893329912,0.0876621302900217,0.19832966270155827,No support in proxy,No support,-0.25,0.30
+2,Jansen_MCP,Jansen insomnia liability -> MCP,Insomnia - MCP,1,IVW,44,0.11019708881825045,0.01616131975587182,9.19512189466596e-12,Prioritized direction,Prioritized evidence,-0.05,0.32
+2,Jansen_MCP,Jansen insomnia liability -> MCP,Insomnia - MCP,2,MR-Egger,44,0.15193333162185538,0.07803347018776756,0.05153140826689252,Prioritized direction,Prioritized evidence,-0.05,0.32
+2,Jansen_MCP,Jansen insomnia liability -> MCP,Insomnia - MCP,3,Weighted median,44,0.12283595863437648,0.014533790435562272,2.869693545602556e-17,Prioritized direction,Prioritized evidence,-0.05,0.32
+2,Jansen_MCP,Jansen insomnia liability -> MCP,Insomnia - MCP,4,Weighted mode,44,0.10727124137407373,0.037870961968982576,0.0046178923115172505,Prioritized direction,Prioritized evidence,-0.05,0.32
+3,MCP_OSA,MCP -> FinnGen R11 OSA,MCP - OSA,1,IVW,13,1.0136648868021712,0.15718951441887197,1.1282846276202023e-10,Prioritized direction,Prioritized evidence,-0.10,1.50
+3,MCP_OSA,MCP -> FinnGen R11 OSA,MCP - OSA,2,MR-Egger,13,1.0167863446340608,0.16491989059745887,7.03341548149447e-10,Prioritized direction,Prioritized evidence,-0.10,1.50
+3,MCP_OSA,MCP -> FinnGen R11 OSA,MCP - OSA,3,Weighted median,13,0.867744881595317,0.20128967353339836,1.6257232862885943e-05,Prioritized direction,Prioritized evidence,-0.10,1.50
+3,MCP_OSA,MCP -> FinnGen R11 OSA,MCP - OSA,4,Weighted mode,13,0.7127884260869786,0.3726101761356365,0.05575315157694324,Prioritized direction,Prioritized evidence,-0.10,1.50
+4,OSA_MCP,FinnGen R11 OSA -> MCP,MCP - OSA,1,IVW,21,0.056736522155484255,0.023418856771254624,0.015406262563653343,Secondary / non-robust,Secondary / non-robust,-0.04,0.12
+4,OSA_MCP,FinnGen R11 OSA -> MCP,MCP - OSA,2,MR-Egger,21,0.05462904186548899,0.02481716604763454,0.027717603103701367,Secondary / non-robust,Secondary / non-robust,-0.04,0.12
+4,OSA_MCP,FinnGen R11 OSA -> MCP,MCP - OSA,3,Weighted median,21,0.04389841322109942,0.02195841972248803,0.04559095209878109,Secondary / non-robust,Secondary / non-robust,-0.04,0.12
+4,OSA_MCP,FinnGen R11 OSA -> MCP,MCP - OSA,4,Weighted mode,21,0.04069827842522017,0.0379383858849416,0.2833847790867573,Secondary / non-robust,Secondary / non-robust,-0.04,0.12

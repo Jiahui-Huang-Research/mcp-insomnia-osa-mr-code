@@ -1,0 +1,32 @@
+field	decision
+figure_id	Figure 2
+figure_family	Bidirectional MR evidence landscape with cross-method P-value landscape and primary-evidence profile
+data_native_structure	Four checked IVW directions with exact beta, SE, P value, confidence interval and SNP count; Figure 3 retains the method-specific sensitivity layer.
+primary_claim	Jansen-insomnia-liability-to-MCP and MCP-to-OSA show the strongest cross-method P-value support; MCP-to-Neale-insomnia-proxy is unsupported across methods; OSA-to-MCP has weaker and mixed support.
+first_visual_target	Panel A's four-by-four P-value landscape, which makes method concordance and the asymmetry of evidence visible within each prespecified direction.
+secondary_evidence	Panel B places each IVW result on a -log10(P) profile; marker area is proportional to the checked SNP instrument count and exact beta/CI/P/n annotations are printed.
+interpretive_constraint	Neale insomnia proxy and Jansen insomnia liability are distinct phenotypes/data sources; panel-specific β scales are not comparable; MCP-to-OSA is on a SAIGE log-odds scale.
+column_left_role	Panel A cross-method P-value landscape: rows are the four directions and columns are IVW, MR-Egger, weighted median and weighted mode; fill is -log10(P) and nominal support is marked by a bold border.
+column_right_role	Panel B profile: four rows ordered MCP-to-Neale, Jansen-to-MCP, MCP-to-OSA and OSA-to-MCP.
+reading_order	Read the centred title, then Panel A for cross-method P-value concordance, followed by Panel B for primary IVW evidence strength, beta/CI, P value and SNP count.
+upper_left_role	MCP to Neale insomnia proxy; all four methods are weakly supported; proxy phenotype explicitly distinguished from Jansen insomnia.
+upper_right_role	Jansen insomnia liability to MCP; P-value support is strongest for IVW and weighted median.
+lower_left_role	MCP to FinnGen R11 OSA; strong IVW, MR-Egger and weighted-median support on the SAIGE log-odds scale.
+lower_right_role	FinnGen R11 OSA to MCP; support is weaker and attenuates for weighted mode.
+position_semantics	Panel A uses no positional effect scale: rows are directions and columns are methods; fill encodes -log10(P), while exact P values are printed. Panel B horizontal position expresses -log10(P), while exact beta and CI are printed rather than visually conflated with P.
+colour_semantics	Panel A colour is a monotone -log10(P) scale capped at 12+; bold borders mark nominal P < 0.05. Panel B evidence-state colour remains restricted to IVW.
+area_semantics	Panel B marker area is proportional to the checked SNP instrument count; no composite score is invented.
+axis_semantics	Panel B has a visible -log10(P) axis and labelled rows; beta remains explicit in the adjacent annotations, preventing scale comparisons across different outcomes.
+marker_semantics	Panel B uses filled evidence-coloured circles with area scaled to 13, 21 or 44 SNP instruments.
+line_semantics	Panel A uses separated heatmap cells with a direct P-value encoding; Panel B uses light horizontal lollipop guides and vertical -log10(P) grid lines; no uncertainty is clipped.
+title_layout	The overall title is centred at the top with a measured gap before the two panel headings; a pale vertical divider establishes a clean two-panel reading path.
+statistical_notation	IVW beta, 95% CI, P value and SNP count are printed for all four directions; -log10(P) is the only positional evidence-strength scale.
+font_semantics	Arial throughout; compact manuscript-style annotations with bold panel headings and neutral phenotype nodes.
+caption_moves	The distinction between Neale proxy and Jansen liability, SAIGE log-odds interpretation, OSA-to-MCP secondary status, and the separation from Figure 3 sensitivity diagnostics remain in the full caption.
+deletions	Four repeated method rows, the detached diagnostic matrix, MCP-as-exposure/outcome column headers and any visual implication that Neale and Jansen are one reciprocal phenotype.
+target_size	180 x 105 mm with a balanced map/profile composition and publication-safe optical margins.
+composition_selected	Two-panel cross-method P-value landscape plus primary-evidence profile; Figure 3 retains the six-method robustness display and diagnostic matrix.
+user_standard	Scientific semantics and evidence hierarchy first; preserve every checked IVW value, interval, P value and SNP count; avoid duplicating Figure 3's method-specific evidence.
+atlas_reference_1	Nature Genetics 2021 ALS Figure 4: method-specific MR intervals, explicit zero lines and complete uncertainty.
+atlas_reference_2	Nature Genetics 2023 SCAD Figure 3: direct MR estimates with complete intervals and formal adjacent statistics.
+reference_boundary	Only abstract hierarchy and uncertainty grammar were used; no empirical values, artwork, palette or concrete source layout was transferred.

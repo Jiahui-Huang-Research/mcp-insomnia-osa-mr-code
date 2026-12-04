@@ -1,0 +1,9 @@
+field	value
+scientific_question	Evidence survival in microbiota-inflammation-disease screening under strict and exploratory thresholds
+core_conclusion	836 exploratory candidate combinations but zero all-three nominal or FDR-supported chains
+primary_panel	Exact strict versus exploratory screening counts on log10(count + 1) position
+support_panels	Instrument-count bubble matrix and full 836-row FDR ECDF
+mandatory_limits	Exploratory IL6/TNF threshold; combinations are not mechanisms; MiBioGen incomplete summary data; Neale differs from Jansen; CRP exposure-only
+physical_size_mm	180 x 108
+visual_grammar	Unequal three-panel manuscript composition with bars, bubble matrix, and cumulative curves
+selected_composition	Screening counts plus instrument availability plus FDR distributions

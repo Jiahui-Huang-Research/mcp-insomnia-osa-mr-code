@@ -1,0 +1,9 @@
+field	value
+scientific_question	Cross-method robustness across four core MR directions
+core_conclusion	Broad support for Jansen insomnia liability to MCP and MCP to OSA; no support for MCP to Neale proxy; OSA to MCP remains secondary evidence
+primary_panel	Four direction-specific signed bar-and-CI small multiples using all 24 estimates
+support_panel	Expanded exact-value IVW diagnostic matrix with SE, -log10(P), method-support fraction, SNP count, and explicit Diagnostic metric / MR direction axis titles
+mandatory_limits	Neale differs from Jansen; panel-specific scales; OSA SAIGE log-odds; cross-method agreement is not mechanism; MRlap only Neale
+physical_size_mm	180 x 108
+visual_grammar	High-density evidence-first manuscript figure; thin axes; pale grid; muted red-blue direction palette
+selected_composition	2x2 signed bar-and-CI small multiples plus diagnostic matrix
