@@ -1,0 +1,5 @@
+direction,n_iv,n_annotated,n_pending,n_unannotated,恒等式核对
+jansen_to_mcp,158,158,0,0,通过
+mcp_to_neale,43,34,0,9,通过
+mcp_to_osa,28,26,0,2,通过
+osa_to_mcp,22,8,0,14,通过
