@@ -473,44 +473,31 @@ def figure8(folder: Path):
 
 
 def figure9(folder: Path):
-    source_path=folder/"source_mrlap_results_neale_proxy_only.tsv"
-    if not source_path.exists():
-        source_path=PACKAGE/"9. results_mrlap"/"mrlap_results_neale_proxy_only.tsv"
-    d=pd.read_csv(source_path,sep="\t")
+    d=read_tsv("9. results_mrlap","mrlap_results_neale_proxy_only.tsv")
     labels=["MCP -> Neale proxy","Neale proxy -> MCP"]
-    fig=new_figure(TITLES[9]); gs=fig.add_gridspec(1,2,left=.115,right=.975,bottom=.15,top=.84,width_ratios=[1.25,1.0],wspace=.30)
+    fig=new_figure(TITLES[9]); gs=fig.add_gridspec(1,2,left=.115,right=.975,bottom=.15,top=.84,width_ratios=[1.55,.75],wspace=.38)
     ax=fig.add_subplot(gs[0,0])
     for i,r in enumerate(d.itertuples()):
         ax.plot([r.observed_effect,r.corrected_effect],[i,i],color=GREY,lw=1.2)
         ax.errorbar(r.observed_effect,i,xerr=1.96*r.observed_effect_se,fmt='o',ms=5,mfc='white',mec=BLUE,ecolor=BLUE,capsize=2,lw=.8)
         ax.errorbar(r.corrected_effect,i,xerr=1.96*r.corrected_effect_se,fmt='o',ms=5,mfc=ORANGE,mec='#B86400',ecolor=ORANGE,capsize=2,lw=.8)
     ax.axvline(0,color=MID,lw=.7); ax.set_yticks([0,1],labels); ax.invert_yaxis(); ax.set_xlabel("MRlap effect estimate")
-    ax.legend(handles=[Line2D([0],[0],marker='o',mfc='white',mec=BLUE,ls='',label='Observed'),Line2D([0],[0],marker='o',mfc=ORANGE,mec='#B86400',ls='',label='Overlap-corrected')],frameon=False,loc="center right",bbox_to_anchor=(.98,.50))
-    panel_title(ax,"A","Observed versus corrected estimates")
+    ax.legend(handles=[Line2D([0],[0],marker='o',mfc='white',mec=BLUE,ls='',label='Observed'),Line2D([0],[0],marker='o',mfc=ORANGE,mec='#B86400',ls='',label='Overlap-corrected')],frameon=False,loc="lower right")
+    panel_title(ax,"A","Observed versus corrected estimates","95% intervals; MRlap is restricted to the Neale field-1200 proxy setting")
     clean_axis(ax,"x")
-    ax=fig.add_subplot(gs[0,1]); ax.set_xlim(-.35,2.35); ax.set_ylim(-.25,1.25)
+    ax=fig.add_subplot(gs[0,1]); ax.set_xlim(-.5,2.5); ax.set_ylim(-.6,1.6)
     for i,r in enumerate(d.itertuples()):
         yy=1-i
         vals=[r.m_IVs,r.ldsc_cross_trait_intercept,r.p_difference]
         labels2=[f"{int(vals[0])}",f"{vals[1]:.3f}",ptxt(vals[2])]
         for j,(val,lab) in enumerate(zip(vals,labels2)):
             size=[45,70,55][j]
-            # A narrow opaque underlay cleanly interrupts both the horizontal
-            # row guide and the vertical grid before the status circle is drawn.
-            ax.scatter(j,yy,s=size+28,facecolor="white",edgecolor="none",zorder=3)
-            ax.scatter(j,yy,s=size,facecolor=[BLUE2,ORANGE,GREY][j],edgecolor=INK,lw=.6,zorder=4)
-            label_dx = 8 if j < 2 else -8
-            label_dy = 7 if yy == 1 else -7
-            label_ha = "left" if j < 2 else "right"
-            label_va = "bottom" if yy == 1 else "top"
-            ax.annotate(
-                lab, xy=(j,yy), xytext=(label_dx,label_dy), textcoords="offset points",
-                ha=label_ha, va=label_va, fontsize=4.6, fontweight="bold", zorder=5,
-            )
+            ax.scatter(j,yy,s=size,facecolor=[BLUE2,ORANGE,GREY][j],edgecolor=INK,lw=.6)
+            ax.text(j,yy,lab,ha="center",va="center",fontsize=4.6,fontweight="bold")
     ax.set_xticks(range(3),["IVs","cross-trait\nintercept","P difference"]); ax.set_yticks([1,0],labels)
-    ax.grid(True,color=GRID,lw=.55,zorder=0); ax.set_axisbelow(True); ax.tick_params(length=0); [sp.set_visible(False) for sp in ax.spines.values()]
-    panel_title(ax,"B","Overlap diagnostics")
-    return fig,d,[(source_path,"observed/corrected effects, intervals, difference tests and LDSC intercept")]
+    ax.grid(True,color=GRID,lw=.55); ax.tick_params(length=0); [sp.set_visible(False) for sp in ax.spines.values()]
+    panel_title(ax,"B","Overlap diagnostics","no observed-corrected difference test was significant")
+    return fig,d,[(PACKAGE/"9. results_mrlap"/"mrlap_results_neale_proxy_only.tsv","observed/corrected effects, intervals, difference tests and LDSC intercept")]
 
 
 def figure10(folder: Path):
@@ -621,25 +608,27 @@ def figure13(folder: Path):
 
 
 def figure14(folder: Path):
-    d=read_tsv("14. results_multiomics_annotation","eqtlgen_mapping_results.tsv").sort_values("F")
-    fig=new_figure(TITLES[14]); gs=fig.add_gridspec(1,3,left=.08,right=.975,bottom=.14,top=.84,width_ratios=[1.25,1.05,.8],wspace=.42)
+    eqtl_source=folder/"source_eqtlgen_mapping_results.tsv"
+    d=pd.read_csv(eqtl_source,sep="\t").sort_values("F")
+    fig=new_figure(TITLES[14]); fig._suptitle.set_y(.955)
+    gs=fig.add_gridspec(1,3,left=.08,right=.975,bottom=.14,top=.84,width_ratios=[1.15,1.05,.95],wspace=.30)
     y=np.arange(len(d))
     ax=fig.add_subplot(gs[0,0]); ax.barh(y,d.F,color=ORANGE,height=.58)
     ax.set_yticks(y,d.target_gene); ax.set_xlabel("F statistic")
     for i,v in enumerate(d.F): ax.text(v+22,i,f"{v:.0f}",va="center",fontsize=5)
-    panel_title(ax,"A","cis-eQTL instrument strength","all seven available eQTL instruments exceed F=10")
+    panel_title(ax,"A","cis-eQTL instrument strength")
     clean_axis(ax,"x")
     ax=fig.add_subplot(gs[0,1]); cols=[RED if v>0 else BLUE for v in d.beta_expression]
     ax.hlines(y,0,d.beta_expression,color=cols,lw=1.2); ax.scatter(d.beta_expression,y,s=28,c=cols,edgecolor=INK,lw=.5)
     ax.axvline(0,color=MID,lw=.7); ax.set_yticks(y,d.target_gene); ax.set_xlabel("expression beta")
-    panel_title(ax,"B","Expression-effect direction","assessed-allele effect from eQTLGen")
+    panel_title(ax,"B","Expression-effect direction")
     clean_axis(ax,"x")
     ax=fig.add_subplot(gs[0,2]); ax.scatter(d.eaf,y,s=28,c=BLUE2,edgecolor=INK,lw=.55)
-    for i,r in d.reset_index(drop=True).iterrows(): ax.text(r.eaf+.025,i,f"N={int(r.N):,}",va="center",fontsize=4.7)
+    for i,r in d.reset_index(drop=True).iterrows(): ax.text(r.eaf+.038,i,f"N={int(r.N):,}",ha="left",va="center",fontsize=4.7)
     ax.set_xlim(0,1); ax.set_yticks(y,d.target_gene); ax.set_xlabel("effect-allele frequency")
-    panel_title(ax,"C","Allele frequency and N","exact sample size printed beside each instrument")
+    panel_title(ax,"C","Allele frequency and N")
     clean_axis(ax,"x")
-    return fig,d,[(PACKAGE/"14. results_multiomics_annotation"/"eqtlgen_mapping_results.tsv","eQTL strength, effect direction, allele frequency and N")]
+    return fig,d,[(eqtl_source,"eQTL strength, effect direction, allele frequency and N")]
 
 
 def pleio_category(trait: str) -> str:
@@ -785,7 +774,7 @@ def write_support_files(folder: Path,n:int,analysis:pd.DataFrame,sources:list[tu
     copied=[]
     for src,role in sources:
         if src.exists():
-            dst=src if src.parent.resolve()==folder.resolve() and src.name.startswith("source_") else folder/("source_"+src.name)
+            dst=folder/(src.name if src.name.startswith("source_") else "source_"+src.name)
             if src.resolve()!=dst.resolve(): shutil.copy2(src,dst)
             copied.append((dst.name,src,role))
     contract=f"""# {TITLES[n]} — figure contract

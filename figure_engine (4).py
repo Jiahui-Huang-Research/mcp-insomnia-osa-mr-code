@@ -19,7 +19,7 @@ from PIL import Image
 
 PACKAGE = Path(os.environ.get("MCP_OSA_PACKAGE_ROOT", "data/external/manuscript_package"))
 OLD_SUPP = Path(os.environ.get("MCP_OSA_OLD_SUPP", "data/external/figures"))
-OUTPUT = Path(__file__).resolve().parent.parent
+OUTPUT = Path(os.environ.get("MCP_OSA_FIGURE_OUTPUT", "figures/generated"))
 
 W_IN, H_IN = 180 / 25.4, 108 / 25.4
 NAVY = "#23384D"
@@ -501,42 +501,26 @@ def figure9(folder: Path):
 
 
 def figure10(folder: Path):
-    summary_path=folder/"source_mechanism_negative_evidence_summary_checked.tsv"
-    crp_path=folder/"source_crp_mr_results.tsv"
-    if not summary_path.exists():
-        summary_path=PACKAGE/"11. results_mechanism"/"mechanism_negative_evidence_summary_checked.tsv"
-    if not crp_path.exists():
-        crp_path=PACKAGE/"11. results_mechanism"/"crp_mr_results.tsv"
-    summary=pd.read_csv(summary_path,sep="\t")
-    crp=pd.read_csv(crp_path,sep="\t")
+    summary=read_tsv("11. results_mechanism","mechanism_negative_evidence_summary_checked.tsv")
+    crp=read_tsv("11. results_mechanism","crp_mr_results.tsv")
     counts=pd.DataFrame({"marker":["IL-6","TNF-alpha","CRP"]*2,"tier":["Strict"]*3+["Exploratory"]*3,"count":[0,0,27,3,3,27]})
-    fig=new_figure(TITLES[10]); fig._suptitle.set_y(.955)
-    gs=fig.add_gridspec(1,2,left=.085,right=.975,bottom=.14,top=.84,width_ratios=[1.15,1.35],wspace=.38)
+    fig=new_figure(TITLES[10]); gs=fig.add_gridspec(1,2,left=.085,right=.975,bottom=.14,top=.84,width_ratios=[1.15,1.35],wspace=.38)
     ax=fig.add_subplot(gs[0,0]); x=np.arange(3); w=.34
     for j,(tier,col) in enumerate([("Strict",BLUE),("Exploratory",ORANGE)]):
         q=counts[counts.tier==tier]; bars=ax.bar(x+(j-.5)*w,q["count"],width=w,color=col,label=tier)
         for b,v in zip(bars,q["count"]): ax.text(b.get_x()+b.get_width()/2,v+.6,str(v),ha="center",fontsize=5.2,fontweight="bold")
     ax.set_xticks(x,["IL-6","TNF-alpha","CRP"]); ax.set_ylabel("eligible instruments")
-    ax.legend(frameon=False); panel_title(ax,"A","Instrument feasibility by threshold")
+    ax.legend(frameon=False); panel_title(ax,"A","Instrument feasibility by threshold","strict P<5x10^-8; exploratory P<5x10^-6 for IL-6/TNF-alpha only")
     clean_axis(ax,"y")
     ax=fig.add_subplot(gs[0,1]); yy=np.arange(len(crp))
     ci1=crp.beta-1.96*crp.se; ci2=crp.beta+1.96*crp.se
     ax.hlines(yy,ci1,ci2,color=GREY,lw=1); ax.scatter(crp.beta,yy,s=34,c=[BLUE,PURPLE],edgecolor=INK,lw=.6,zorder=3)
-    for i,r in crp.iterrows():
-        label_offset = (8,-7) if i == 0 else (0,9)
-        label_ha = "left" if i == 0 else "center"
-        label_va = "top" if i == 0 else "bottom"
-        ax.annotate(
-            f"beta={r.beta:.3f}; P={ptxt(r.pvalue)}; FDR={r.fdr_bh:.3f}",
-            xy=(r.beta,i), xytext=label_offset, textcoords="offset points",
-            ha=label_ha, va=label_va, fontsize=5, zorder=4, clip_on=True,
-            bbox=dict(facecolor="white",edgecolor="none",pad=.18,alpha=.96),
-        )
+    for i,r in crp.iterrows(): ax.text(.62, i, f"beta={r.beta:.3f}; P={ptxt(r.pvalue)}; FDR={r.fdr_bh:.3f}",transform=ax.get_yaxis_transform(),va="center",fontsize=5)
     ax.axvline(0,color=MID,lw=.7); ax.set_yticks(yy,["CRP -> MCP","CRP -> Neale proxy"]); ax.invert_yaxis(); ax.set_xlabel("IVW beta")
-    panel_title(ax,"B","CRP exposure-only MR")
+    panel_title(ax,"B","CRP exposure-only MR","neither estimate passes FDR<0.05; 26 harmonised SNPs in each analysis")
     clean_axis(ax,"x")
     analysis=pd.concat([counts.assign(table="instrument_count"),crp.assign(table="crp_mr")],ignore_index=True,sort=False)
-    return fig,analysis,[(summary_path,"strict/exploratory inflammation instrument counts"),(crp_path,"CRP exposure-only MR estimates")]
+    return fig,analysis,[(PACKAGE/"11. results_mechanism"/"mechanism_negative_evidence_summary_checked.tsv","strict/exploratory inflammation instrument counts"),(PACKAGE/"11. results_mechanism"/"crp_mr_results.tsv","CRP exposure-only MR estimates")]
 
 
 def figure11(folder: Path):
@@ -657,13 +641,21 @@ def pleio_category(trait: str) -> str:
 
 
 def figure15(folder: Path):
-    d=read_tsv("10. results_pleiotropy_annotation","gwas_catalog_pleiotropy_annotation.tsv")
+    local_source = folder / "source_gwas_catalog_pleiotropy_annotation.tsv"
+    d = pd.read_csv(local_source, sep="\t") if local_source.exists() else read_tsv("10. results_pleiotropy_annotation","gwas_catalog_pleiotropy_annotation.tsv")
     d["category"]=d.disease_trait.map(pleio_category)
-    fig=new_figure(TITLES[15]); gs=fig.add_gridspec(1,3,left=.115,right=.98,bottom=.17,top=.84,width_ratios=[.8,1.35,1.05],wspace=.40)
+    fig=new_figure(TITLES[15]); fig._suptitle.set_y(.955)
+    # Use a centered composition envelope.  The previous left-heavy margin
+    # reserve made the three-panel figure read as shifted to the right at
+    # manuscript size; this envelope keeps y-label clearance while balancing
+    # the outer white margins.
+    # Increase the B–C gutter so C-panel trait labels cannot intrude into the
+    # central bubble matrix at the final 180 x 108 mm size.
+    gs=fig.add_gridspec(1,3,left=.16,right=.90,bottom=.245,top=.805,width_ratios=[1.00,1.27,1.15],wspace=.78)
     ax=fig.add_subplot(gs[0,0]); c=d.category.value_counts().sort_values(); cols=[GREY if x=="Other" else BLUE2 for x in c.index]
-    ax.barh(np.arange(len(c)),c.values,color=cols,height=.6); ax.set_yticks(np.arange(len(c)),c.index); ax.set_xlabel("catalog associations")
+    ax.barh(np.arange(len(c)),c.values,color=cols,height=.58); ax.set_yticks(np.arange(len(c)),c.index,fontsize=5.0); ax.set_xlabel("catalog associations")
     for i,v in enumerate(c): ax.text(v+1,i,str(v),va="center",fontsize=5)
-    panel_title(ax,"A","Annotation categories","deterministic keyword grouping of reported GWAS traits")
+    panel_title(ax,"A","Annotation categories")
     clean_axis(ax,"x")
 
     top=d.groupby("rsid").size().nlargest(15).index.tolist(); cats=list(c.index)
@@ -674,16 +666,39 @@ def figure15(folder: Path):
             q=mat[(mat.rsid==rs)&(mat.category==cat)]
             if not q.empty:
                 r=q.iloc[0]; score=-math.log10(max(float(r.min_p),1e-300)); size=12+70*r.n/maxn
-                ax.scatter(j,i,s=size,c=score,cmap="Oranges",vmin=0,vmax=60,edgecolor=INK,lw=.4)
-    ax.set_xticks(range(len(cats)),cats,rotation=32,ha="right"); ax.set_yticks(range(len(top)),top[::-1]); ax.grid(True,color=GRID,lw=.5); ax.tick_params(length=0); [sp.set_visible(False) for sp in ax.spines.values()]
-    panel_title(ax,"B","Top annotated instruments","area = association count; darker orange = smaller minimum catalog P")
+                # Put an opaque white underlay above the grid so the matrix
+                # rule terminates cleanly at each bubble boundary.  The actual
+                # bubble size and colour mapping remain unchanged.
+                ax.scatter(j,i,s=size+24,facecolor="white",edgecolor="white",lw=0,zorder=3)
+                ax.scatter(j,i,s=size,c=score,cmap="Oranges",vmin=0,vmax=60,edgecolor=INK,lw=.4,zorder=4)
+    cat_labels={
+        "Immune/inflammatory":"Imm.\ninflam.",
+        "Cardiovascular":"Cardio",
+        "Skeletal/body size":"Skel.",
+        "Adiposity/metabolic":"Adip.",
+        "Neurobehavioral":"Neuro",
+        "Study phenotype":"Study",
+        "Other":"Other",
+    }
+    ax.set_xticks(range(len(cats)),[cat_labels.get(x,x) for x in cats],rotation=0,ha="center",fontsize=4.8)
+    ax.set_yticks(range(len(top)),top[::-1],fontsize=5.0); ax.set_axisbelow(True); ax.grid(True,color=GRID,lw=.5,zorder=0); ax.tick_params(length=0); [sp.set_visible(False) for sp in ax.spines.values()]
+    panel_title(ax,"B","Top annotated instruments")
 
     ax=fig.add_subplot(gs[0,2]); t=d.disease_trait.value_counts().head(12).sort_values()
     ax.barh(np.arange(len(t)),t.values,color=[RED if pleio_category(x)=="Study phenotype" else PURPLE for x in t.index],height=.58)
-    ax.set_yticks(np.arange(len(t)),[textwrap.shorten(str(x),width=31,placeholder="...") for x in t.index]); ax.set_xlabel("records")
-    panel_title(ax,"C","Most frequent reported traits","catalog annotation is a pleiotropy screen, not PhenoScanner")
+    ax.set_yticks(np.arange(len(t)),[textwrap.shorten(str(x),width=24,placeholder="...") for x in t.index],fontsize=4.9); ax.set_xlabel("records")
+    # Print the exact record count at the end of every bar, matching the
+    # direct end-label convention used in panel A.  Reserve right-side room
+    # explicitly so even the longest bar's label remains inside the axis.
+    label_offset = max(0.8, float(t.max()) * 0.015)
+    for i,v in enumerate(t.values):
+        ax.text(float(v) + label_offset, i, str(int(v)), va="center",
+                ha="left", fontsize=5.0, color=INK)
+    ax.set_xlim(0, float(t.max()) + max(4.0, float(t.max()) * 0.12))
+    ax.tick_params(axis="y",pad=0)
+    panel_title(ax,"C","Most frequent reported traits")
     clean_axis(ax,"x")
-    return fig,d,[(PACKAGE/"10. results_pleiotropy_annotation"/"gwas_catalog_pleiotropy_annotation.tsv","GWAS Catalog trait annotations, P values and reported genes")]
+    return fig,d,[(local_source if local_source.exists() else PACKAGE/"10. results_pleiotropy_annotation"/"gwas_catalog_pleiotropy_annotation.tsv","GWAS Catalog trait annotations, P values and reported genes")]
 
 
 def figure16(folder: Path):
@@ -788,7 +803,7 @@ def write_support_files(folder: Path,n:int,analysis:pd.DataFrame,sources:list[tu
     copied=[]
     for src,role in sources:
         if src.exists():
-            dst=src if src.parent.resolve()==folder.resolve() and src.name.startswith("source_") else folder/("source_"+src.name)
+            dst=folder/("source_"+src.name)
             if src.resolve()!=dst.resolve(): shutil.copy2(src,dst)
             copied.append((dst.name,src,role))
     contract=f"""# {TITLES[n]} — figure contract

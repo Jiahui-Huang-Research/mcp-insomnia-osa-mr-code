@@ -1,0 +1,15 @@
+file	bytes	role
+figure_engine.py	57144	latest reproducible plotting engine
+Figure_S11_analysis_data.csv	60368	supporting artifact
+Figure_S11_automatic_qc.tsv	1467	supporting artifact
+Figure_S11_caption.md	598	supporting artifact
+Figure_S11_figure_contract.md	1768	supporting artifact
+Figure_S11_immune_screening.pdf	97636	latest figure output
+Figure_S11_immune_screening.png	352352	latest figure output
+Figure_S11_immune_screening.svg	291807	latest figure output
+Figure_S11_immune_screening.tiff	777196	latest figure output
+Figure_S11_source_mapping.tsv	621	supporting artifact
+plot_Figure_S11.py	88	supporting artifact
+README.md	664	supporting artifact
+source_immune_candidate_cluster_summary_checked.tsv	538	audited source data
+source_immune_mr_results.tsv	62303	audited source data

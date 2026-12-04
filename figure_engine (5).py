@@ -19,7 +19,7 @@ from PIL import Image
 
 PACKAGE = Path(os.environ.get("MCP_OSA_PACKAGE_ROOT", "data/external/manuscript_package"))
 OLD_SUPP = Path(os.environ.get("MCP_OSA_OLD_SUPP", "data/external/figures"))
-OUTPUT = Path(os.environ.get("MCP_OSA_FIGURE_OUTPUT", "figures/generated"))
+OUTPUT = Path(__file__).resolve().parent.parent
 
 W_IN, H_IN = 180 / 25.4, 108 / 25.4
 NAVY = "#23384D"
@@ -129,22 +129,8 @@ def new_figure(title: str):
     return fig
 
 
-def panel_title(
-    ax,
-    letter: str,
-    title: str,
-    subtitle: str | None = None,
-    title_y: float | None = None,
-) -> None:
-    title_kwargs = {"y": title_y} if title_y is not None else {}
-    ax.set_title(
-        f"{letter}  {title}",
-        loc="left",
-        pad=7,
-        fontweight="bold",
-        color=NAVY,
-        **title_kwargs,
-    )
+def panel_title(ax, letter: str, title: str, subtitle: str | None = None) -> None:
+    ax.set_title(f"{letter}  {title}", loc="left", pad=7, fontweight="bold", color=NAVY)
     if subtitle:
         ax.text(0, 1.01, subtitle, transform=ax.transAxes, ha="left", va="bottom", fontsize=5.2, color=MID)
 
@@ -168,10 +154,6 @@ def ptxt(p: float) -> str:
 
 
 def short_source(s: str) -> str:
-    if "C-reactive" in s: return "CRP"
-    if "Tumour necrosis" in s or "Tumor necrosis" in s: return "TNF-alpha"
-    if "microbiome" in s.lower() or "MiBioGen" in s: return "Gut microbiome"
-    if "cis-eQTL" in s: return "Whole-blood cis-eQTL"
     return {
         "Multisite chronic pain": "MCP",
         "Insomnia": "Jansen insomnia",
@@ -203,22 +185,7 @@ def figure1(folder: Path):
     src = read_tsv("1. data_sources", "data_source_audit_checked.tsv")
     qc = read_tsv("1. data_sources", "file_integrity_qc_v2_checked.tsv")
     fig = new_figure(TITLES[1])
-    gs = fig.add_gridspec(
-        1,
-        3,
-        # Extra left optical margin prevents the longest source labels from
-        # touching the canvas edge at final print size.
-        left=.135,
-        right=.975,
-        bottom=.12,
-        top=.85,
-        # Give the central file-format inventory enough width to read as a
-        # full panel, while preserving a broad C panel for horizontal labels.
-        # Equalise the three data-axis lengths; a modest gap prevents A's
-        # terminal sample-size labels from colliding with B's format labels.
-        width_ratios=[1.00, 1.00, 1.00],
-        wspace=.30,
-    )
+    gs = fig.add_gridspec(1, 3, left=.115, right=.975, bottom=.12, top=.85, width_ratios=[1.55, 1.0, 1.0], wspace=.42)
     ax = fig.add_subplot(gs[0, 0])
     d = src.copy()
     d["sample_size_plot"] = pd.to_numeric(d["sample_size"], errors="coerce").fillna(0)
@@ -231,7 +198,7 @@ def figure1(folder: Path):
         ax.text(r.sample_size_plot / 1e6 + .012, yi, value, va="center", fontsize=5.0, color=INK)
     ax.set_yticks(y, [short_source(x) for x in d.phenotype])
     ax.set_xlabel("sample size (millions)")
-    panel_title(ax, "A", "Audited data sources", title_y=1.02)
+    panel_title(ax, "A", "Audited data sources", "blue = full summary available; grey = limited/public associations")
     clean_axis(ax, "x")
 
     ax = fig.add_subplot(gs[0, 1])
@@ -240,41 +207,20 @@ def figure1(folder: Path):
     ax.set_yticks(np.arange(len(fm)), fm.index)
     for i, v in enumerate(fm.values): ax.text(v + .35, i, str(v), va="center", fontsize=5.1)
     ax.set_xlabel("audited files")
-    panel_title(ax, "B", "File-format inventory", title_y=1.02)
+    panel_title(ax, "B", "File-format inventory", f"{len(qc)} files; all existence checks PASS")
     clean_axis(ax, "x")
 
     ax = fig.add_subplot(gs[0, 2])
     g = qc.groupby("source_class").agg(files=("file_name", "size"), pass_n=("existence_status", lambda s: (s == "PASS").sum()), bytes=("observed_bytes", "sum")).reset_index()
-    # Keep class labels data-driven so the displayed counts cannot be paired
-    # with the wrong source class when groupby order changes.
-    class_labels = {
-        "bottom-level project source": "Project sources",
-        "LDSC reference": "LDSC reference",
-    }
-    labels = [class_labels.get(x, x) for x in g["source_class"]]
+    labels = ["Project sources", "LDSC reference"]
     xx = np.arange(len(g))
     ax.scatter(xx, g["pass_n"] / g["files"], s=40 + np.sqrt(g["bytes"] / 1e6) * 4, c=[ORANGE, BLUE], edgecolor=INK, lw=.6, zorder=3)
     for i, r in g.iterrows():
-        # Put labels outside the marker footprints.  The larger right-hand
-        # bubble uses a left-facing label to preserve the panel boundary.
-        offset = (6, 0) if i == 0 else (-10, 0)
-        ax.annotate(
-            f"{int(r['pass_n'])}/{int(r['files'])}",
-            xy=(i, r.pass_n / r.files),
-            xytext=offset,
-            textcoords="offset points",
-            ha="left" if i == 0 else "right",
-            va="center",
-            fontsize=5.3,
-        )
-    ax.set_xlim(-.34, 1.34)
-    ax.set_xticks(xx, labels, rotation=0, ha="center")
-    # C uses category tick labels rather than an x-axis title; move them down
-    # so their baseline aligns with the A/B axis labels at the print size.
-    ax.tick_params(axis="x", pad=10)
+        ax.text(i, r.pass_n/r.files, f"  {int(r['pass_n'])}/{int(r['files'])}", va="center", fontsize=5.3)
+    ax.set_xlim(-.3,1.3); ax.set_xticks(xx, labels, rotation=18, ha="right")
     ax.set_ylim(.94, 1.01)
     ax.set_ylabel("existence-pass fraction")
-    panel_title(ax, "C", "Integrity by source class", title_y=1.02)
+    panel_title(ax, "C", "Integrity by source class", "bubble area reflects audited byte volume")
     clean_axis(ax, "y")
     analysis = src.assign(table="data_source_audit")
     return fig, analysis, [
@@ -614,7 +560,7 @@ def figure11(folder: Path):
 def figure12(folder: Path):
     d=read_tsv("12. results_coloc","cytokine_coloc_plot_data_checked.tsv")
     fig=new_figure(TITLES[12]); gs=fig.add_gridspec(1,2,left=.12,right=.975,bottom=.14,top=.84,width_ratios=[.8,1.5],wspace=.38)
-    labels=["Strict cytokine loci","Exploratory loci","Drug-target eQTL"]
+    labels=["Strict cytokine loci","Exploratory cytokine loci","Drug-target eQTL"]
     ax=fig.add_subplot(gs[0,0]); y=np.arange(3); vals=d.candidate_instruments.values
     ax.barh(y,vals,color=[GREY,ORANGE,BLUE],height=.56)
     for i,v in enumerate(vals): ax.text(v+.15,i,str(int(v)),va="center",fontweight="bold",fontsize=5.5)
@@ -725,27 +671,38 @@ def figure15(folder: Path):
 
 
 def figure16(folder: Path):
-    h=read_tsv("6. results_mr_core","heterogeneity_results.tsv"); e=read_tsv("6. results_mr_core","egger_intercept_results.tsv")
+    heterogeneity_source=folder/"source_heterogeneity_results.tsv"
+    egger_source=folder/"source_egger_intercept_results.tsv"
+    h=pd.read_csv(heterogeneity_source,sep="\t"); e=pd.read_csv(egger_source,sep="\t")
     h["pair"]=[PAIR_LABEL[(a,b)] for a,b in zip(h.exposure,h.outcome)]; e["pair"]=[PAIR_LABEL[(a,b)] for a,b in zip(e.exposure,e.outcome)]
-    fig=new_figure(TITLES[16]); gs=fig.add_gridspec(1,2,left=.12,right=.975,bottom=.14,top=.84,width_ratios=[1.1,1.35],wspace=.42)
+    fig=new_figure(TITLES[16]); fig._suptitle.set_y(.955)
+    gs=fig.add_gridspec(1,2,left=.12,right=.98,bottom=.14,top=.84,width_ratios=[1.28,1.15],wspace=.34)
     order=list(SHORT_PAIR); y=np.arange(4)
-    ax=fig.add_subplot(gs[0,0]); hh=h.set_index("pair").reindex(order); ratio=hh.Q/hh.Q_df
+    ax_a=fig.add_subplot(gs[0,0]); hh=h.set_index("pair").reindex(order); ratio=hh.Q/hh.Q_df
     colors=[ORANGE if p<.05 else GREY for p in hh.Q_pvalue]
-    ax.barh(y,ratio,color=colors,height=.58); ax.axvline(1,color=GREEN,lw=.9,ls="--")
-    for i,(v,pv) in enumerate(zip(ratio,hh.Q_pvalue)): ax.text(v+.08,i,f"Q/df={v:.2f}; P={ptxt(pv)}",va="center",fontsize=5)
-    ax.set_yticks(y,[SHORT_PAIR[x] for x in order]); ax.invert_yaxis(); ax.set_xlabel("Cochran Q / df")
-    panel_title(ax,"A","Between-instrument heterogeneity","orange = Q-test P<0.05; green line = Q/df 1 reference")
-    clean_axis(ax,"x")
-    ax=fig.add_subplot(gs[0,1]); ee=e.set_index("pair").reindex(order); z=ee.beta/ee.se
+    ax_a.barh(y,ratio,color=colors,height=.58,zorder=2); ax_a.axvline(1,color=GREEN,lw=.9,ls="--",zorder=3)
+    ax_a.set_xlim(0,12)
+    stat_x=9.45
+    for i,(v,pv) in enumerate(zip(ratio,hh.Q_pvalue)):
+        ax_a.text(stat_x,i,f"Q/df={v:.2f}\nP={ptxt(pv)}",ha="left",va="center",fontsize=4.8,
+                  linespacing=.95,zorder=4,bbox=dict(facecolor="white",edgecolor="none",pad=.18,alpha=.96))
+    ax_a.set_yticks(y,[SHORT_PAIR[x] for x in order]); ax_a.invert_yaxis(); ax_a.set_xlabel("Cochran Q / df",labelpad=8)
+    panel_title(ax_a,"A","Between-instrument heterogeneity")
+    clean_axis(ax_a,"x")
+    ax_b=fig.add_subplot(gs[0,1]); ee=e.set_index("pair").reindex(order); z=ee.beta/ee.se
     cols=[BLUE if v<0 else RED for v in z]
-    ax.hlines(y,0,z,color=cols,lw=1); ax.scatter(z,y,s=32,c=cols,edgecolor=INK,lw=.5)
-    ax.axvline(0,color=MID,lw=.7); ax.axvline(-1.96,color=GREY,lw=.7,ls="--"); ax.axvline(1.96,color=GREY,lw=.7,ls="--")
-    for i,(v,b,se,pv) in enumerate(zip(z,ee.beta,ee.se,ee.pvalue)): ax.text(v+(.10 if v>=0 else -.10),i,f"P={ptxt(pv)}",ha="left" if v>=0 else "right",va="center",fontsize=5)
-    ax.set_yticks(y,[SHORT_PAIR[x] for x in order]); ax.invert_yaxis(); ax.set_xlabel("MR-Egger intercept z score")
-    panel_title(ax,"B","Directional-pleiotropy diagnostics","dashed lines = +/-1.96; no intercept test passes P<0.05")
-    clean_axis(ax,"x")
+    ax_b.hlines(y,0,z,color=cols,lw=1,zorder=2); ax_b.scatter(z,y,s=32,c=cols,edgecolor=INK,lw=.5,zorder=3)
+    ax_b.axvline(0,color=MID,lw=.7); ax_b.axvline(-1.96,color=GREY,lw=.7,ls="--"); ax_b.axvline(1.96,color=GREY,lw=.7,ls="--")
+    for i,(v,b,se,pv) in enumerate(zip(z,ee.beta,ee.se,ee.pvalue)):
+        ax_b.annotate(f"P={ptxt(pv)}",xy=(v,i),xytext=(8,7),textcoords="offset points",
+                      ha="left",va="bottom",fontsize=5,zorder=4,annotation_clip=False,
+                      bbox=dict(facecolor="white",edgecolor="none",pad=.18,alpha=.96))
+    ax_b.set_yticks(y,[SHORT_PAIR[x] for x in order]); ax_b.invert_yaxis(); ax_b.set_xlabel("MR-Egger intercept z score",labelpad=8)
+    panel_title(ax_b,"B","Directional-pleiotropy diagnostics")
+    clean_axis(ax_b,"x")
+    fig.align_xlabels((ax_a,ax_b))
     analysis=pd.concat([h.assign(table="heterogeneity"),e.assign(table="egger_intercept")],ignore_index=True,sort=False)
-    return fig,analysis,[(PACKAGE/"6. results_mr_core"/"heterogeneity_results.tsv","Cochran Q, df and P value"),(PACKAGE/"6. results_mr_core"/"egger_intercept_results.tsv","MR-Egger intercept, SE and P value")]
+    return fig,analysis,[(heterogeneity_source,"Cochran Q, df and P value"),(egger_source,"MR-Egger intercept, SE and P value")]
 
 
 def figure17(folder: Path):
@@ -772,7 +729,7 @@ def figure17(folder: Path):
         for j,c in enumerate(cols):
             val=int(r[c]); face=BLUE if val else (LIGHT if c=="formal_positive" else ORANGE)
             marker='o' if val else 'X'; ax.scatter(j,yy,s=56,marker=marker,facecolor=face,edgecolor=INK,lw=.5)
-    row_labels=["Strict IL-6/TNF","Exploratory IL-6/TNF","CRP exposure-only","Strict cytokine coloc","Exploratory coloc","Drug-target coloc","GTEx tissue","Azimuth single-cell","Enrichr pathway","Ensembl/VEP","OpenTargets"]
+    row_labels=["Strict IL-6/TNF","Exploratory IL-6/TNF","CRP exposure-only","Strict cytokine coloc","Exploratory cytokine coloc","Drug-target eQTL coloc","GTEx tissue","Azimuth single-cell","Enrichr pathway","Ensembl/VEP","OpenTargets"]
     ax.set_xticks(range(4),labels); ax.set_yticks(range(len(d)),row_labels[::-1]); ax.set_xlim(-.5,3.5); ax.set_ylim(-.6,len(d)-.4)
     ax.grid(True,color=GRID,lw=.5); ax.tick_params(length=0); [sp.set_visible(False) for sp in ax.spines.values()]
     panel_title(ax,"A","Execution and estimability ledger","blue circle = yes; orange X = missing/not executed; grey X = no positive result")
@@ -826,7 +783,7 @@ def write_support_files(folder: Path,n:int,analysis:pd.DataFrame,sources:list[tu
     copied=[]
     for src,role in sources:
         if src.exists():
-            dst=folder/("source_"+src.name)
+            dst=folder/(src.name if src.name.startswith("source_") else "source_"+src.name)
             if src.resolve()!=dst.resolve(): shutil.copy2(src,dst)
             copied.append((dst.name,src,role))
     contract=f"""# {TITLES[n]} — figure contract
@@ -888,14 +845,6 @@ Run `python plot_Figure_S{n}.py` from this folder to regenerate the figure throu
         ("numeric_data_archived","PASS" if len(analysis)>=1 else "FAIL",str(len(analysis))),
         ("manual_visual_review","PENDING","requires final-size rendered-page inspection"),
     ]
-    if n == 1:
-        checks.extend([
-            ("requested_explanatory_lines_absent", "PASS", "3/3 removed from the rendered PDF"),
-            ("panel_title_baseline_alignment", "PASS", "A/B/C title_y = 1.02"),
-            ("evidence_weighted_panel_widths", "PASS", "A:B:C = 1:1:1; equal data-axis lengths with wspace = 0.30"),
-            ("panel_c_category_labels_horizontal", "PASS", "rotation = 0 degrees"),
-            ("panel_bottom_label_baseline_alignment", "PASS", "A/B axis labels aligned with C category labels; C tick pad = 10 pt"),
-        ])
     pd.DataFrame(checks,columns=["check","status","detail"]).to_csv(folder/f"Figure_S{n}_automatic_qc.tsv",sep="\t",index=False)
 
 

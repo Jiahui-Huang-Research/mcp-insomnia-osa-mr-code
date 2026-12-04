@@ -1,0 +1,15 @@
+file	bytes	role
+figure_engine.py	57419	latest reproducible plotting engine
+Figure_S16_analysis_data.csv	1332	supporting artifact
+Figure_S16_automatic_qc.tsv	1902	supporting artifact
+Figure_S16_caption.md	566	supporting artifact
+Figure_S16_figure_contract.md	1801	supporting artifact
+Figure_S16_heterogeneity_egger.pdf	50293	latest figure output
+Figure_S16_heterogeneity_egger.png	279545	latest figure output
+Figure_S16_heterogeneity_egger.svg	26940	latest figure output
+Figure_S16_heterogeneity_egger.tiff	856010	latest figure output
+Figure_S16_source_mapping.tsv	568	supporting artifact
+plot_Figure_S16.py	88	supporting artifact
+README.md	680	supporting artifact
+source_egger_intercept_results.tsv	625	audited source data
+source_heterogeneity_results.tsv	379	audited source data

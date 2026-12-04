@@ -19,7 +19,7 @@ from PIL import Image
 
 PACKAGE = Path(os.environ.get("MCP_OSA_PACKAGE_ROOT", "data/external/manuscript_package"))
 OLD_SUPP = Path(os.environ.get("MCP_OSA_OLD_SUPP", "data/external/figures"))
-OUTPUT = Path(os.environ.get("MCP_OSA_FIGURE_OUTPUT", "figures/generated"))
+OUTPUT = Path(__file__).resolve().parent.parent
 
 W_IN, H_IN = 180 / 25.4, 108 / 25.4
 NAVY = "#23384D"
@@ -388,10 +388,7 @@ def figure5(folder: Path):
 def figure6(folder: Path):
     d=read_tsv("8. results_leave_one_out_single_snp","funnel_plot_data_all_directions.tsv")
     p=primary_ivw(); p["pair"]=[PAIR_LABEL[(a,b)] for a,b in zip(p.exposure,p.outcome)]
-    # Keep the funnel grid close enough to the centred title for a manuscript
-    # composition, while retaining a clear white separation band.
-    # Lower the 2x2 funnel grid slightly to open a clean title-to-panel gap.
-    fig=new_figure(TITLES[6]); gs=fig.add_gridspec(2,2,left=.08,right=.975,bottom=.11,top=.86,hspace=.42,wspace=.28)
+    fig=new_figure(TITLES[6]); gs=fig.add_gridspec(2,2,left=.08,right=.975,bottom=.11,top=.84,hspace=.42,wspace=.28)
     pairs=list(SHORT_PAIR); colors=[BLUE,RED,RED,ORANGE]
     for k,(pair,col) in enumerate(zip(pairs,colors)):
         ax=fig.add_subplot(gs[k//2,k%2]); q=d[d.pair.str.replace("→","->")==pair].copy()
@@ -402,8 +399,9 @@ def figure6(folder: Path):
         ax.plot(mu+1.96/yy,yy,color=GREY,lw=.7,ls="--"); ax.plot(mu-1.96/yy,yy,color=GREY,lw=.7,ls="--")
         ax.axvline(mu,color=INK,lw=.8)
         ax.set_xlabel("single-SNP beta"); ax.set_ylabel("precision (1/SE)")
-        panel_title(ax,chr(65+k),SHORT_PAIR[pair])
+        panel_title(ax,chr(65+k),SHORT_PAIR[pair],f"vertical line = IVW beta ({mu:.3f}); dashed guides are visual reference only")
         clean_axis(ax,"both")
+    fig.text(.5,.028,"Funnel plots are visual diagnostics and do not replace formal pleiotropy tests.",ha="center",fontsize=5.4,color=MID,fontstyle="italic")
     return fig,d,[(PACKAGE/"8. results_leave_one_out_single_snp"/"funnel_plot_data_all_directions.tsv","single-SNP estimates and precision"),(PACKAGE/"6. results_mr_core"/"primary_mr_results_v2_checked.tsv","IVW centre lines")]
 
 
@@ -526,9 +524,12 @@ def figure10(folder: Path):
 
 
 def figure11(folder: Path):
-    d=read_tsv("11. results_mechanism","immune_mr_results.tsv")
-    cl=read_tsv("11. results_mechanism","immune_candidate_cluster_summary_checked.tsv")
-    fig=new_figure(TITLES[11]); gs=fig.add_gridspec(1,2,left=.075,right=.975,bottom=.14,top=.84,width_ratios=[1.65,.85],wspace=.34)
+    immune_source=folder/"source_immune_mr_results.tsv"
+    cluster_source=folder/"source_immune_candidate_cluster_summary_checked.tsv"
+    d=pd.read_csv(immune_source,sep="\t")
+    cl=pd.read_csv(cluster_source,sep="\t")
+    fig=new_figure(TITLES[11]); fig._suptitle.set_y(.955)
+    gs=fig.add_gridspec(1,2,left=.075,right=.975,bottom=.14,top=.84,width_ratios=[1.35,1.15],wspace=.30)
     ax=fig.add_subplot(gs[0,0]); colors={"MCP_Johnston2019":BLUE,"Neale_insomnia_proxy":RED}
     offset=0
     for outcome,label in [("MCP_Johnston2019","MCP"),("Neale_insomnia_proxy","Neale proxy")]:
@@ -542,21 +543,25 @@ def figure11(folder: Path):
         if outcome=="MCP_Johnston2019": ax.axvline(offset-5,color=GRID,lw=.8)
     ax.axhline(-math.log10(.05),color=GREEN,lw=.9,ls="--"); ax.text(offset-1,-math.log10(.05)+.06,"FDR 0.05",ha="right",color=GREEN,fontsize=5)
     ax.set_xticks([]); ax.set_ylabel("-log10(FDR)"); ax.legend(frameon=False,loc="upper right")
-    panel_title(ax,"A","All 367 immune-trait MR estimates","304 Wald-ratio and 63 IVW estimates; labels mark the smallest FDR values")
+    panel_title(ax,"A","All 367 immune-trait MR estimates")
     clean_axis(ax,"y")
     ax=fig.add_subplot(gs[0,1]); fam=list(dict.fromkeys(cl.cell_family)); outs=["MCP_Johnston2019","Neale_insomnia_proxy"]
     for i,f in enumerate(fam):
         for j,o in enumerate(outs):
             q=cl[(cl.cell_family==f)&(cl.outcome==o)]
-            if q.empty: ax.scatter(j,len(fam)-1-i,s=18,facecolor="white",edgecolor=GREY,lw=.6)
+            yy=len(fam)-1-i
+            if q.empty:
+                ax.scatter(j,yy,s=34,facecolor="white",edgecolor="none",zorder=3)
+                ax.scatter(j,yy,s=18,facecolor="white",edgecolor=GREY,lw=.6,zorder=4)
             else:
                 r=q.iloc[0]; size=24+10*r.candidate_count; col=RED if r.min_fdr<.05 else GREY
-                ax.scatter(j,len(fam)-1-i,s=size,facecolor=col,edgecolor=INK,lw=.6)
-                ax.text(j,len(fam)-1-i,str(int(r.candidate_count)),ha="center",va="center",fontsize=4.8,color="white",fontweight="bold")
+                ax.scatter(j,yy,s=size+30,facecolor="white",edgecolor="none",zorder=3)
+                ax.scatter(j,yy,s=size,facecolor=col,edgecolor=INK,lw=.6,zorder=4)
+                ax.text(j,yy,str(int(r.candidate_count)),ha="center",va="center",fontsize=4.8,color="white",fontweight="bold",zorder=5)
     ax.set_xticks([0,1],["MCP","Neale proxy"]); ax.set_yticks(range(len(fam)),fam[::-1]); ax.set_xlim(-.5,1.5); ax.set_ylim(-.6,len(fam)-.4)
-    ax.grid(True,color=GRID,lw=.55); ax.tick_params(length=0); [sp.set_visible(False) for sp in ax.spines.values()]
-    panel_title(ax,"B","Candidate-family clustering","area/labels = FDR<0.05 candidate count; exploratory screen")
-    return fig,d,[(PACKAGE/"11. results_mechanism"/"immune_mr_results.tsv","all immune-trait MR estimates and FDR"),(PACKAGE/"11. results_mechanism"/"immune_candidate_cluster_summary_checked.tsv","candidate counts by cell family and outcome")]
+    ax.grid(True,color=GRID,lw=.55,zorder=0); ax.set_axisbelow(True); ax.tick_params(length=0); [sp.set_visible(False) for sp in ax.spines.values()]
+    panel_title(ax,"B","Candidate-family clustering")
+    return fig,d,[(immune_source,"all immune-trait MR estimates and FDR"),(cluster_source,"candidate counts by cell family and outcome")]
 
 
 def figure12(folder: Path):
@@ -774,7 +779,7 @@ def write_support_files(folder: Path,n:int,analysis:pd.DataFrame,sources:list[tu
     copied=[]
     for src,role in sources:
         if src.exists():
-            dst=folder/("source_"+src.name)
+            dst=folder/(src.name if src.name.startswith("source_") else "source_"+src.name)
             if src.resolve()!=dst.resolve(): shutil.copy2(src,dst)
             copied.append((dst.name,src,role))
     contract=f"""# {TITLES[n]} — figure contract

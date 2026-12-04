@@ -1,0 +1,19 @@
+check	status	detail
+specified_subtitles_removed	PASS	Both requested non-essential explanatory subtitles are absent from the visible figure and PDF text layer
+panel_balance	PASS	A:B width ratios changed from 1.20:1.30 to 1.28:1.15; wspace increased from 0.26 to 0.34 so B is narrower and shifted right
+annotation_boundary_control	PASS	A statistics occupy a separate aligned text column with Q/df and P on two lines; B P labels use a fixed 8 pt right and 7 pt upward offset with a narrow opaque white backing
+bar_label_clearance	PASS	The longest A-panel bar ends at Q/df 8.82 and the statistics column begins at x=9.45, leaving a visible 0.63-unit gap
+point_line_label_clearance	PASS	All four B-panel P labels are separated from their markers, horizontal effect lines, zero reference line, and y-axis labels
+axis_scale_preserved	PASS	A remains 0-12 and B retains the existing z-score scale; no statistical axis was expanded or truncated for annotation spacing
+title_optical_position	PASS	Title moved downward by 9.185 pt relative to the previous PDF
+shared_x_axis_baseline	PASS	Both panels use the same GridSpec bottom and aligned x-axis labels
+heterogeneity_values_preserved	PASS	Four Q/df ratios and P values exactly match the audited source table
+egger_values_preserved	PASS	Four intercept z scores and P values exactly match the audited source table
+canvas_size	PASS	180 x 108 mm
+png_600dpi_dimensions	PASS	(4251, 2551)
+tiff_600dpi_dimensions	PASS	(4251, 2551)
+pdf_exists	PASS	Figure_S16_heterogeneity_egger_revised.pdf; 50293 bytes
+font_embedding	PASS	ArialMT and Arial-BoldMT embedded with ToUnicode maps
+source_mapping_present	PASS	2
+numeric_data_archived	PASS	8 rows; exact match to audited source tables
+manual_visual_review	PASS	Final PDF render shows no annotation-to-bar, annotation-to-point, annotation-to-line, or inter-panel contact; no clipping, invalid whitespace, or title displacement

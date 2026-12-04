@@ -1,0 +1,10 @@
+check	status	detail
+title_centered_at_top	PASS	Figure S14. eQTL instrument architecture
+canvas_size	PASS	180 x 108 mm
+png_600dpi_dimensions	PASS	(4251, 2551)
+tiff_600dpi_dimensions	PASS	(4251, 2551)
+pdf_exists	PASS	51385
+source_mapping_present	PASS	1
+numeric_data_archived	PASS	7
+label_marker_separation	PASS	C-panel N labels use left alignment with a 0.038 frequency-unit offset from each marker; no label touches its circle at final size
+manual_visual_review	PASS	300 dpi render confirms C-panel numeric labels are visibly separated from markers, with no clipping or panel intrusion

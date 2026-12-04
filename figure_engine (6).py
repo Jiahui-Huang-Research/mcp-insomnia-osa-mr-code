@@ -154,6 +154,10 @@ def ptxt(p: float) -> str:
 
 
 def short_source(s: str) -> str:
+    if "C-reactive" in s: return "CRP"
+    if "Tumour necrosis" in s or "Tumor necrosis" in s: return "TNF-alpha"
+    if "microbiome" in s.lower() or "MiBioGen" in s: return "Gut microbiome"
+    if "cis-eQTL" in s: return "Whole-blood cis-eQTL"
     return {
         "Multisite chronic pain": "MCP",
         "Insomnia": "Jansen insomnia",
@@ -239,17 +243,10 @@ def load_instruments():
 def figure2(folder: Path):
     d=load_instruments()
     fig=new_figure(TITLES[2])
-    # Use explicit panel positions so the two long vertical labels do not
-    # intrude into their neighbours: B shifts slightly left toward A, while
-    # C shifts right and keeps a wider, clean gutter from B.
-    panel_pos = {
-        "A": [.080, .140, .235, .730],
-        "B": [.390, .140, .235, .730],
-        "C": [.760, .140, .215, .730],
-    }
+    gs=fig.add_gridspec(1,3,left=.075,right=.975,bottom=.13,top=.85,width_ratios=[1.2,1.25,.85],wspace=.38)
     order=["MCP","Jansen insomnia","FinnGen R11 OSA"]
     colors=[BLUE,RED,ORANGE]
-    ax=fig.add_axes(panel_pos["A"])
+    ax=fig.add_subplot(gs[0,0])
     rng=np.random.default_rng(42)
     for i,(lab,col) in enumerate(zip(order,colors)):
         v=d.loc[d.instrument_set==lab,"f_stat"].values
@@ -259,13 +256,12 @@ def figure2(folder: Path):
         ax.scatter([i],[np.median(v)],s=38,c="white",edgecolor=INK,lw=.8,zorder=4)
     ax.axhline(10,color=GREEN,lw=1,ls="--")
     ax.text(2.45,10,"F=10",va="bottom",ha="right",color=GREEN,fontsize=5.2)
-    ax.set_xticks(range(3),order,rotation=0,ha="center")
-    ax.tick_params(axis="x", labelsize=4.8, pad=4)
+    ax.set_xticks(range(3),order,rotation=18,ha="right")
     ax.set_ylabel("F statistic")
-    panel_title(ax,"A","Instrument-strength distributions")
+    panel_title(ax,"A","Instrument-strength distributions","points = instruments; open dot = median")
     clean_axis(ax,"y")
 
-    ax=fig.add_axes(panel_pos["B"])
+    ax=fig.add_subplot(gs[0,1])
     for lab,col in zip(order,colors):
         v=np.sort(d.loc[d.instrument_set==lab,"f_stat"].values)
         y=np.arange(1,len(v)+1)/len(v)
@@ -274,30 +270,23 @@ def figure2(folder: Path):
     ax.set_xlim(0,max(165,d.f_stat.max()*1.03)); ax.set_ylim(0,1.02)
     ax.set_xlabel("F statistic"); ax.set_ylabel("cumulative fraction")
     ax.legend(frameon=False,loc="lower right")
-    panel_title(ax,"B","Cumulative strength profiles")
+    panel_title(ax,"B","Cumulative strength profiles","all retained instruments exceed the prespecified F>10 threshold")
     clean_axis(ax,"both")
 
-    ax=fig.add_axes(panel_pos["C"])
+    ax=fig.add_subplot(gs[0,2])
     s=d.groupby("instrument_set").f_stat.agg(["count","min","median","max"]).reindex(order)
-    ax.set_xlim(-.4,4.1); ax.set_ylim(-.6,2.6)
-    ax.set_xticks([.55,1.55,2.55,3.55],["n","minimum","median","maximum"])
-    ax.set_yticks([2,1,0],order)
-    ax.set_xlabel("summary statistic", labelpad=4)
-    # Pull the C-panel y-axis title about 2 mm toward the panel so it no
-    # longer sits in the B/C gutter while remaining clear of the spine.
-    ax.set_ylabel("instrument set", labelpad=-2)
+    ax.axis("off")
+    ax.set_xlim(0,4.2); ax.set_ylim(-.6,3.2)
+    for j,h in enumerate(["n","minimum","median","maximum"]): ax.text(j+.55,2.72,h,ha="center",fontweight="bold",fontsize=5.4,color=MID)
     for i,(lab,r) in enumerate(s.iterrows()):
         yy=2-i
+        ax.text(-.05,yy,lab,ha="right",va="center",fontsize=5.4,color=INK)
         vals=[int(r["count"]),r["min"],r["median"],r["max"]]
         for j,v in enumerate(vals):
             size=34 if j==0 else 26+42*(float(v)/s["max"].max())
-            # The n column is an observed instrument count, not a missing-data
-            # marker. Fill it consistently with the summary-statistic columns;
-            # the column header and printed value already identify it as n.
-            ax.scatter(j+.55,yy,s=size,facecolor=colors[i],edgecolor=colors[i],lw=.8)
+            ax.scatter(j+.55,yy,s=size,facecolor=colors[i] if j else "white",edgecolor=colors[i],lw=.8)
             ax.text(j+.55,yy,f"{v:.0f}",ha="center",va="center",fontsize=4.7,fontweight="bold")
-    panel_title(ax,"C","Exact strength summary")
-    clean_axis(ax,"both")
+    panel_title(ax,"C","Exact strength summary","circle area is secondary; values are printed")
     return fig,d,[
         (PACKAGE/"2. data_exposure_instruments"/"MCP_instruments.csv","MCP instrument F statistics"),
         (PACKAGE/"2. data_exposure_instruments"/"Jansen_insomnia_public_instruments.csv","Jansen instrument F statistics"),
@@ -575,7 +564,7 @@ def figure11(folder: Path):
 def figure12(folder: Path):
     d=read_tsv("12. results_coloc","cytokine_coloc_plot_data_checked.tsv")
     fig=new_figure(TITLES[12]); gs=fig.add_gridspec(1,2,left=.12,right=.975,bottom=.14,top=.84,width_ratios=[.8,1.5],wspace=.38)
-    labels=["Strict cytokine loci","Exploratory cytokine loci","Drug-target eQTL"]
+    labels=["Strict cytokine loci","Exploratory loci","Drug-target eQTL"]
     ax=fig.add_subplot(gs[0,0]); y=np.arange(3); vals=d.candidate_instruments.values
     ax.barh(y,vals,color=[GREY,ORANGE,BLUE],height=.56)
     for i,v in enumerate(vals): ax.text(v+.15,i,str(int(v)),va="center",fontweight="bold",fontsize=5.5)
@@ -710,8 +699,10 @@ def figure16(folder: Path):
 
 
 def figure17(folder: Path):
-    neg=read_tsv("11. results_mechanism","mechanism_negative_evidence_summary_checked.tsv")
-    coloc=read_tsv("12. results_coloc","cytokine_coloc_plot_data_checked.tsv")
+    neg_source = folder / "source_mechanism_negative_evidence_summary_checked.tsv"
+    coloc_source = folder / "source_cytokine_coloc_plot_data_checked.tsv"
+    neg = pd.read_csv(neg_source, sep="\t") if neg_source.exists() else read_tsv("11. results_mechanism","mechanism_negative_evidence_summary_checked.tsv")
+    coloc = pd.read_csv(coloc_source, sep="\t") if coloc_source.exists() else read_tsv("12. results_coloc","cytokine_coloc_plot_data_checked.tsv")
     rows=[
         ("Strict IL-6/TNF MR",1,1,0,0,"No genome-wide significant instruments"),
         ("Exploratory IL-6/TNF MR",1,1,0,0,"Lead-level screen; no formal cytokine MR table"),
@@ -726,25 +717,85 @@ def figure17(folder: Path):
         ("OpenTargets annotation",0,0,0,0,"No returned target-drug rows"),
     ]
     d=pd.DataFrame(rows,columns=["analysis","data_available","executed","estimable","formal_positive","boundary"])
-    fig=new_figure(TITLES[17]); gs=fig.add_gridspec(1,2,left=.115,right=.98,bottom=.12,top=.84,width_ratios=[1.25,1.35],wspace=.30)
+    bottleneck_map={
+        "Strict IL-6/TNF MR":"No eligible instrument or locus",
+        "Strict cytokine colocalization":"No eligible instrument or locus",
+        "Exploratory cytokine colocalization":"Missing analysis-ready input",
+        "Drug-target eQTL colocalization":"Missing analysis-ready input",
+        "GTEx tissue enrichment":"Missing analysis-ready input",
+        "Azimuth single-cell enrichment":"Missing analysis-ready input",
+        "Enrichr pathway enrichment":"No auditable returned result",
+        "Ensembl/VEP variant resolution":"No auditable returned result",
+        "OpenTargets annotation":"No auditable returned result",
+        "Exploratory IL-6/TNF MR":"Exploratory evidence only",
+        "CRP exposure-only MR":"Executed; no FDR support",
+    }
+    d["bottleneck_group"]=d["analysis"].map(bottleneck_map)
+    if d["bottleneck_group"].isna().any():
+        raise ValueError("Every Figure S17 audit row must have one explicit bottleneck group")
+    fig=new_figure(TITLES[17]); fig._suptitle.set_y(.955)
+    gs=fig.add_gridspec(1,2,left=.115,right=.98,bottom=.12,top=.84,width_ratios=[1.25,1.35],wspace=.30)
     ax=fig.add_subplot(gs[0,0]); cols=["data_available","executed","estimable","formal_positive"]; labels=["Data\navailable","Analysis\nexecuted","Estimable","Formal positive\nresult"]
     for i,r in d.iterrows():
         yy=len(d)-1-i
         for j,c in enumerate(cols):
             val=int(r[c]); face=BLUE if val else (LIGHT if c=="formal_positive" else ORANGE)
-            marker='o' if val else 'X'; ax.scatter(j,yy,s=56,marker=marker,facecolor=face,edgecolor=INK,lw=.5)
-    row_labels=["Strict IL-6/TNF","Exploratory IL-6/TNF","CRP exposure-only","Strict cytokine coloc","Exploratory cytokine coloc","Drug-target eQTL coloc","GTEx tissue","Azimuth single-cell","Enrichr pathway","Ensembl/VEP","OpenTargets"]
+            marker='o' if val else 'X'
+            # The white underlay is a visual occlusion layer only: it masks the
+            # grid beneath both circles and X symbols without changing status,
+            # marker size, colour or position.
+            ax.scatter(j,yy,s=72,marker=marker,facecolor="white",edgecolor="white",lw=0,zorder=3)
+            ax.scatter(j,yy,s=56,marker=marker,facecolor=face,edgecolor=INK,lw=.5,zorder=4)
+    row_labels=["Strict IL-6/TNF","Exploratory IL-6/TNF","CRP exposure-only","Strict cytokine coloc","Exploratory coloc","Drug-target coloc","GTEx tissue","Azimuth single-cell","Enrichr pathway","Ensembl/VEP","OpenTargets"]
     ax.set_xticks(range(4),labels); ax.set_yticks(range(len(d)),row_labels[::-1]); ax.set_xlim(-.5,3.5); ax.set_ylim(-.6,len(d)-.4)
-    ax.grid(True,color=GRID,lw=.5); ax.tick_params(length=0); [sp.set_visible(False) for sp in ax.spines.values()]
-    panel_title(ax,"A","Execution and estimability ledger","blue circle = yes; orange X = missing/not executed; grey X = no positive result")
-    ax=fig.add_subplot(gs[0,1]); ax.axis("off"); ax.set_xlim(0,1); ax.set_ylim(-.6,len(d)-.4)
-    for i,r in d.iterrows():
-        yy=len(d)-1-i
-        ax.text(0,yy,textwrap.shorten(r.analysis,width=34,placeholder="..."),va="center",fontweight="bold",fontsize=5.2,color=INK)
-        ax.text(.42,yy,textwrap.shorten(r.boundary,width=63,placeholder="..."),va="center",fontsize=4.9,color=MID)
-        if i<len(d)-1: ax.hlines(yy-.5,0,1,color=GRID,lw=.45)
-    panel_title(ax,"B","Negative-evidence boundaries","absence, inestimability and non-significance are kept distinct")
-    return fig,d,[(PACKAGE/"11. results_mechanism"/"mechanism_negative_evidence_summary_checked.tsv","mechanism-screen counts and negative evidence"),(PACKAGE/"12. results_coloc"/"cytokine_coloc_plot_data_checked.tsv","colocalization estimability boundaries"),(PACKAGE/"14. results_multiomics_annotation"/"gtex_enrichment_results.tsv","GTEx non-execution reason"),(PACKAGE/"14. results_multiomics_annotation"/"azimuth_single_cell_enrichment.tsv","Azimuth non-execution reason"),(PACKAGE/"14. results_multiomics_annotation"/"enrichr_pathway_results.tsv","pathway result availability")]
+    ax.set_axisbelow(True); ax.grid(True,color=GRID,lw=.5,zorder=0); ax.tick_params(length=0); [sp.set_visible(False) for sp in ax.spines.values()]
+    panel_title(ax,"A","Execution and estimability ledger")
+    # Panel B summarizes why the mechanistic extension stopped, rather than
+    # treating unlike analyses as a single prespecified pipeline.  Every bar is
+    # a count of rows in panel A assigned to one primary, source-recorded
+    # boundary.  The grouping is archived in the plotting-data CSV.
+    ax=fig.add_subplot(gs[0,1])
+    bottleneck_order=[
+        "Missing analysis-ready input",
+        "No auditable returned result",
+        "No eligible instrument or locus",
+        "Exploratory evidence only",
+        "Executed; no FDR support",
+    ]
+    bottleneck_detail={
+        "Missing analysis-ready input":"regional or reference data absent",
+        "No auditable returned result":"enrichment or annotation rows absent",
+        "No eligible instrument or locus":"strict cytokine routes",
+        "Exploratory evidence only":"lead-level screen; no formal MR table",
+        "Executed; no FDR support":"CRP exposure-only MR",
+    }
+    counts=d["bottleneck_group"].value_counts().reindex(bottleneck_order,fill_value=0)
+    y=np.arange(len(bottleneck_order))[::-1]
+    bar_colors=[BLUE,BLUE2,GREY,"#C6A36A",ORANGE]
+    ax.barh(y,counts.values,height=.54,left=0,color=bar_colors,edgecolor="white",lw=.8,zorder=2)
+
+    for yi,label,count in zip(y,bottleneck_order,counts.values):
+        ax.text(-.12,yi+.10,label,ha="right",va="center",fontsize=5.5,
+                fontweight="bold",color=INK)
+        ax.text(-.12,yi-.17,bottleneck_detail[label],ha="right",va="center",
+                fontsize=4.8,color=MID)
+        ax.text(count+.10,yi,f"{int(count)}",ha="left",va="center",fontsize=6.0,
+                fontweight="bold",color=INK)
+
+    ax.set_xlim(-3.25,4.55); ax.set_ylim(-.55,len(bottleneck_order)-.45)
+    ax.set_xticks([0,1,2,3,4]); ax.set_yticks([])
+    ax.set_xlabel("number of audited analysis or annotation tasks")
+    for xv in [0,1,2,3,4]:
+        ax.vlines(xv,-.45,len(bottleneck_order)-.55,color=GRID,lw=.5,zorder=0)
+    ax.tick_params(axis="x",length=0,pad=3)
+    [sp.set_visible(False) for sp in ax.spines.values()]
+    panel_title(ax,"B","Bottlenecks limiting mechanistic interpretation")
+    # Panel-B-specific placement: 1.01 - (1 mm / 77.76 mm axes height)
+    # = 0.997, moving the subtitle down by approximately 1 mm while leaving
+    # its horizontal anchor, font and wording unchanged.
+    ax.text(0,.997,"one primary recorded boundary assigned to each row in panel A",
+            transform=ax.transAxes,ha="left",va="bottom",fontsize=5.2,color=MID)
+    return fig,d,[(neg_source if neg_source.exists() else PACKAGE/"11. results_mechanism"/"mechanism_negative_evidence_summary_checked.tsv","mechanism-screen counts and negative evidence"),(coloc_source if coloc_source.exists() else PACKAGE/"12. results_coloc"/"cytokine_coloc_plot_data_checked.tsv","colocalization estimability boundaries"),(PACKAGE/"14. results_multiomics_annotation"/"gtex_enrichment_results.tsv","GTEx non-execution reason"),(PACKAGE/"14. results_multiomics_annotation"/"azimuth_single_cell_enrichment.tsv","Azimuth non-execution reason"),(PACKAGE/"14. results_multiomics_annotation"/"enrichr_pathway_results.tsv","pathway result availability")]
 
 
 FIGURE_FUNCS={1:figure1,2:figure2,3:figure3,4:figure4,5:figure5,6:figure6,7:figure7,8:figure8,9:figure9,10:figure10,11:figure11,12:figure12,13:figure13,14:figure14,15:figure15,16:figure16,17:figure17}
@@ -766,7 +817,7 @@ CLAIMS={
 14:"Seven auditable whole-blood cis-eQTL instruments are strong, with distinct expression directions and allele frequencies.",
 15:"GWAS Catalog annotations reveal broad trait pleiotropy among instruments and are a transparent fallback rather than PhenoScanner evidence.",
 16:"Three of four directions show Cochran-Q heterogeneity, while no MR-Egger intercept test passes P<0.05.",
-17:"Not executed, not estimable and non-significant analyses are separate evidence states; none should be converted into positive mechanistic claims.",
+17:"The mechanistic extension is limited mainly by missing analysis-ready inputs and absent auditable outputs; these feasibility gaps must remain distinct from biological null evidence.",
 }
 
 CAPTION_NOTES={
@@ -787,7 +838,7 @@ def write_support_files(folder: Path,n:int,analysis:pd.DataFrame,sources:list[tu
     copied=[]
     for src,role in sources:
         if src.exists():
-            dst=folder/("source_"+src.name)
+            dst=folder/(src.name if src.name.startswith("source_") else "source_"+src.name)
             if src.resolve()!=dst.resolve(): shutil.copy2(src,dst)
             copied.append((dst.name,src,role))
     contract=f"""# {TITLES[n]} — figure contract
@@ -805,16 +856,39 @@ def write_support_files(folder: Path,n:int,analysis:pd.DataFrame,sources:list[tu
 2. Mechanically equal dashboard: rejected because equal panel weights would obscure the evidence hierarchy.
 3. Selected composition: evidence-weighted multi-panel or compact small-multiple layout, with each panel showing a distinct statistical object.
 
-- In panel C, all four columns use filled, color-coded observed-value markers; the `n` header and printed count distinguish instrument counts from minimum/median/maximum F statistics, so no marker is mistaken for a missing value.
-
 ## Non-negotiable scientific boundaries
 
 No effect value, direction, confidence interval, P value, FDR, SNP count, threshold, missing value, non-estimable state or negative result is replaced by an inferred mechanism, causal claim, threshold or composite score.
+"""
+    if n==17:
+        contract=f"""# {TITLES[n]} — figure contract
+
+- One-sentence core conclusion: {CLAIMS[n]}
+- First visual target: Panel A, a per-task status matrix that keeps data availability, execution, estimability and formal positivity visibly separate.
+- Secondary evidence: Panel B, a directly labelled horizontal bar chart showing the primary recorded bottleneck for each row in panel A.
+- Information moved out of the plot: complete row-specific boundary sentences remain in `Figure_S17_analysis_data.csv` and the archived source tables; B shows only traceable category counts.
+- Final physical size: 180 x 108 mm landscape; centred title in the top optical band.
+- Reference visual grammar: compact directly labelled statistical bars and restrained hierarchical colour, informed by Nature Medicine 2017 Figure 6 and PNAS 2018 Figure 2; no concrete layout or data were copied.
+
+## Composition alternatives considered
+
+1. A second text ledger: rejected because it repeated panel A's rows and read like a table.
+2. A retention curve: rejected because it incorrectly implied that unlike analyses formed one prespecified sequential pipeline.
+3. Selected composition: a minimal horizontal frequency display of mutually exclusive, source-traceable bottleneck categories.
+
+## Non-negotiable scientific boundaries
+
+Panel B counts audited tasks by their single primary recorded boundary. It does not pool effect estimates, rank biological mechanisms, convert missing analyses to null effects, or reuse the instrument, MR, colocalization, eQTL, pleiotropy or heterogeneity results shown in Figures S10–S16.
 """
     (folder/f"Figure_S{n}_figure_contract.md").write_text(contract,encoding="utf-8")
     cap=f"""# Caption
 
 **{TITLES[n]}** {CLAIMS[n]} Visual position encodes quantitative values, colour encodes direction or an explicitly defined status, and area is used only where it represents instrument count or evidence strength. {CAPTION_NOTES.get(n,'Panel-specific scales and exact values are defined by the archived source data.')} The figure is descriptive of the stored analysis and does not add unsupported causal or mechanistic interpretation.
+"""
+    if n==17:
+        cap=f"""# Caption
+
+**{TITLES[n]}** This audit separates the status of attempted mechanistic extensions from the reason that each extension could not support a stronger interpretation. **A,** Execution and estimability ledger. Blue circles denote a fulfilled status; crosses denote an unfulfilled status, with orange used for unavailable, unexecuted or non-estimable states and pale grey for absence of a formal positive result. **B,** Bottlenecks limiting mechanistic interpretation. Each row in panel A was assigned to one primary boundary recorded in the source tables: missing analysis-ready regional or reference inputs (4 tasks), no auditable returned enrichment or annotation result (3), no eligible instrument or locus for a strict cytokine route (2), exploratory evidence without a formal cytokine MR table (1), and an executed CRP exposure-only analysis with no FDR-supported estimate (1). The bars count audited tasks and do not pool effect estimates, rank mechanisms or convert missing analyses into biological null results. Panel B does not repeat the instrument, MR, colocalization, eQTL, pleiotropy or heterogeneity results in Figures S10–S16. Complete row-specific reasons and category assignments are archived in `Figure_S17_analysis_data.csv`. No formal GTEx/FUMA/MAGMA tissue analysis or Azimuth single-cell enrichment was performed.
 """
     (folder/f"Figure_S{n}_caption.md").write_text(cap,encoding="utf-8")
     sm=pd.DataFrame([{"local_source_file":a,"original_source":str(b),"visual_role":c,"scientific_boundary":"values copied without alteration"} for a,b,c in copied])

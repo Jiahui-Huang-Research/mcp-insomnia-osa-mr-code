@@ -1,0 +1,16 @@
+check	status	detail
+title_optical_position	PASS	Title moved downward by 9.185 pt relative to the previous PDF
+specified_subtitles_removed	PASS	Both requested panel subtitles are absent from the visible figure and PDF text layer
+panel_balance	PASS	A:B width ratios changed from 1.65:0.85 to 1.35:1.15
+cluster_marker_occlusion	PASS	Every filled and empty B-panel circle uses a narrow opaque white underlay and foreground z-order; horizontal and vertical grid lines are fully masked beneath the markers
+cluster_count_legibility	PASS	Candidate counts 3, 6, 7, 10 and 9 are drawn above circles and guides with no line crossing through the numerals
+size_encoding_preserved	PASS	The original filled-circle areas remain 24 + 10 x candidate count; white underlays do not alter the encoded circle sizes
+axis_and_layout_preserved	PASS	No x/y scale, row order, panel ratio, title position, FDR threshold, legend, or annotation was changed
+canvas_size	PASS	180 x 108 mm
+png_600dpi_dimensions	PASS	(4251, 2551)
+tiff_600dpi_dimensions	PASS	(4251, 2551)
+pdf_exists	PASS	Figure_S11_immune_screening_revised.pdf; 97636 bytes
+font_embedding	PASS	ArialMT and Arial-BoldMT embedded with ToUnicode maps
+source_mapping_present	PASS	2
+numeric_data_archived	PASS	367 rows; exact match to audited source table
+manual_visual_review	PASS	Final PDF render shows intact filled and empty B-panel circles with clean grid interruption; no clipping, overlap, invalid whitespace, or title displacement

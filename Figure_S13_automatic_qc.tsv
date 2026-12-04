@@ -1,0 +1,17 @@
+check	status	detail
+specified_subtitles_removed	PASS	Both previously requested panel subtitles remain absent from the visible figure and PDF text layer
+panel_balance	PASS	A:B width ratios remain 1.35:1.05 with wspace 0.30; the previous enlargement of panel B is preserved
+marker_grid_occlusion	PASS	Every populated and empty-state circle has a white underlay above the grid, so horizontal and vertical rules terminate at the marker boundary
+beta_label_placement	PASS	All 20 beta labels are outside their circles; offsets follow marker radius and the OSA column points inward to avoid panel-B intrusion
+encoded_marker_area_preserved	PASS	The evidence-circle size formula remains 30 + 18 * min(8, -log10(FDR)); only a non-data white underlay was added
+title_position_preserved	PASS	Title top remains 3.962 pt because no title adjustment was requested
+availability_states_preserved	PASS	10 targets; 7 Estimable and 3 Not estimable
+mr_values_preserved	PASS	20 MR rows; target, outcome, beta, z and FDR values exactly match the audited source table
+canvas_size	PASS	180 x 108 mm; PDF media box 510.236 x 306.142 pt
+png_600dpi_dimensions	PASS	(4251, 2551); 600 dpi
+tiff_600dpi_dimensions	PASS	(4251, 2551); 600 dpi
+pdf_exists	PASS	Figure_S13_drug_target_mr.pdf and _revised.pdf are synchronized 56805-byte one-page outputs
+font_embedding	PASS	ArialMT and Arial-BoldMT are embedded as FontFile2 subsets with ToUnicode maps
+source_mapping_present	PASS	2 audited source mappings
+numeric_data_archived	PASS	20 rows; exact match to audited source table
+manual_visual_review	PASS	300 dpi render confirms clean grid interruption, readable side labels, no clipping, no A/B collision and no title displacement

@@ -1,0 +1,14 @@
+file	bytes	role
+figure_engine.py	57727	latest reproducible plotting engine
+Figure_S12_analysis_data.csv	1347	supporting artifact
+Figure_S12_automatic_qc.tsv	1246	supporting artifact
+Figure_S12_caption.md	602	supporting artifact
+Figure_S12_coloc_eligibility.pdf	52136	latest figure output
+Figure_S12_coloc_eligibility.png	219146	latest figure output
+Figure_S12_coloc_eligibility.svg	28914	latest figure output
+Figure_S12_coloc_eligibility.tiff	747618	latest figure output
+Figure_S12_figure_contract.md	1561	supporting artifact
+Figure_S12_source_mapping.tsv	364	supporting artifact
+plot_Figure_S12.py	88	supporting artifact
+README.md	678	supporting artifact
+source_cytokine_coloc_plot_data_checked.tsv	1376	audited source data

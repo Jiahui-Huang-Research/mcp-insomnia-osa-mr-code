@@ -19,7 +19,7 @@ from PIL import Image
 
 PACKAGE = Path(os.environ.get("MCP_OSA_PACKAGE_ROOT", "data/external/manuscript_package"))
 OLD_SUPP = Path(os.environ.get("MCP_OSA_OLD_SUPP", "data/external/figures"))
-OUTPUT = Path(os.environ.get("MCP_OSA_FIGURE_OUTPUT", "figures/generated"))
+OUTPUT = Path(__file__).resolve().parent.parent
 
 W_IN, H_IN = 180 / 25.4, 108 / 25.4
 NAVY = "#23384D"
@@ -445,48 +445,19 @@ def figure7(folder: Path):
 def figure8(folder: Path):
     path=OLD_SUPP/"Supplementary Figure S8. BMI adiposity-associated SNP exclusion sensitivity - source data.csv"
     d=pd.read_csv(path)
-    # Give the two panels a clearly readable gutter; the modestly reduced A
-    # width prevents its endpoint annotations from entering B's label column.
-    fig=new_figure(TITLES[8]); gs=fig.add_gridspec(1,2,left=.115,right=.975,bottom=.15,top=.87,width_ratios=[1.15,1.0],wspace=.48)
+    fig=new_figure(TITLES[8]); gs=fig.add_gridspec(1,2,left=.115,right=.975,bottom=.15,top=.84,width_ratios=[1.5,.75],wspace=.38)
     ax=fig.add_subplot(gs[0,0])
     pairs=list(d.pair.drop_duplicates())
     for i,pair in enumerate(pairs):
         q=d[d.pair==pair].set_index("analysis")
         a=q.loc["Original"]; b=q.loc["After BMI/adiposity SNP exclusion"]
-        # Separate the paired markers vertically by a small amount.  Several
-        # audited estimates are identical (or nearly identical), so plotting
-        # both at exactly the same y position makes the blue Original marker
-        # disappear beneath the orange post-exclusion marker.  The offset is
-        # display-only; x positions remain the exact beta estimates.
-        original_y = i - 0.055
-        excluded_y = i + 0.055
-        ax.plot([a.beta,b.beta],[original_y,excluded_y],color=GREY,lw=1.1,zorder=1)
-        ax.scatter(a.beta,original_y,s=28,facecolor="white",edgecolor=BLUE,lw=1,zorder=3)
-        ax.scatter(b.beta,excluded_y,s=34,facecolor=ORANGE,edgecolor="#B86400",lw=.8,zorder=3)
-        # Keep the last-row P label inside the plotting field rather than
-        # letting it fall below the x-axis; the other rows retain the
-        # consistent below-marker annotation used in this panel.
-        # Keep the top-row label close to its marker.  The two middle labels
-        # are lowered by about 1 mm, while the last-row label is raised by
-        # about 1 mm, preserving clear separation from each plotted pair.
-        if i == len(pairs) - 1:
-            label_y = excluded_y - .19
-        elif i in (1, 2):
-            label_y = excluded_y + .17
-        else:
-            label_y = excluded_y + .10
-        # Shift the leftmost P-value label about 2 mm to the right of its
-        # anchor and left-align it so it clears the y-axis without moving the
-        # estimates. Other rows retain the centred below-marker annotation.
-        if i == 0:
-            ax.annotate(f"P={ptxt(b.pvalue)}", (b.beta,label_y), xytext=(6.8,0),
-                        textcoords="offset points", ha="left", va="center",
-                        fontsize=4.8, color=ORANGE)
-        else:
-            ax.text(b.beta,label_y,f"P={ptxt(b.pvalue)}",ha="center",fontsize=4.8,color=ORANGE)
+        ax.plot([a.beta,b.beta],[i,i],color=GREY,lw=1.1,zorder=1)
+        ax.scatter(a.beta,i,s=28,facecolor="white",edgecolor=BLUE,lw=1,zorder=3)
+        ax.scatter(b.beta,i,s=34,facecolor=ORANGE,edgecolor="#B86400",lw=.8,zorder=3)
+        ax.text(b.beta,i+.17,f"P={ptxt(b.pvalue)}",ha="center",fontsize=4.8,color=ORANGE)
     ax.axvline(0,color=MID,lw=.7); ax.set_yticks(range(len(pairs)),[SHORT_PAIR.get(x.replace("→","->"),x) for x in pairs]); ax.invert_yaxis(); ax.set_xlabel("IVW beta (panel-specific interpretation)")
     ax.legend(handles=[Line2D([0],[0],marker='o',mfc='white',mec=BLUE,ls='',label='Original'),Line2D([0],[0],marker='o',mfc=ORANGE,mec='#B86400',ls='',label='After exclusion')],frameon=False,loc="lower right")
-    panel_title(ax,"A","Estimate stability after exclusion")
+    panel_title(ax,"A","Estimate stability after exclusion","paired positions show original versus BMI/adiposity-excluded IVW estimates")
     clean_axis(ax,"x")
 
     ax=fig.add_subplot(gs[0,1]); after=d[d.analysis.str.startswith("After")]
@@ -495,11 +466,8 @@ def figure8(folder: Path):
         orig=int(d[(d.pair==r.pair)&(d.analysis=="Original")].nsnp.iloc[0]); rem.append(orig-int(r.nsnp))
     ax.barh(np.arange(len(after)),rem,color=[GREY if v==0 else ORANGE for v in rem],height=.55)
     ax.set_yticks(np.arange(len(after)),[SHORT_PAIR.get(x.replace("→","->"),x) for x in after.pair]); ax.invert_yaxis(); ax.set_xlabel("SNPs excluded")
-    # Match panel A's label-to-axis breathing room: the 5 pt increase from
-    # -1.5 to 3.5 pt moves panel B's row labels left by about 1.76 mm.
-    ax.tick_params(axis="y", pad=3.5)
     for i,v in enumerate(rem): ax.text(v+.08,i,str(v),va="center",fontsize=5.2)
-    panel_title(ax,"B","Exclusion burden")
+    panel_title(ax,"B","Exclusion burden","0, 2, 0 and 6 instruments removed")
     clean_axis(ax,"x")
     return fig,d,[(path,"original and BMI/adiposity-excluded IVW results")]
 
@@ -613,30 +581,54 @@ def figure12(folder: Path):
 
 
 def figure13(folder: Path):
-    d=read_tsv("13. results_drug_target","drug_target_mr_evidence_reclassified.tsv")
-    avail=read_tsv("13. results_drug_target","target_availability_summary.tsv")
-    fig=new_figure(TITLES[13]); gs=fig.add_gridspec(1,2,left=.085,right=.975,bottom=.15,top=.84,width_ratios=[1.55,.78],wspace=.38)
+    mr_source=folder/"source_drug_target_mr_evidence_reclassified.tsv"
+    availability_source=folder/"source_target_availability_summary.tsv"
+    d=pd.read_csv(mr_source,sep="\t")
+    avail=pd.read_csv(availability_source,sep="\t")
+    # Keep the evidence matrix and availability panel visually co-equal; the
+    # former 1.35:1.05 split made panel A read noticeably oversized.
+    fig=new_figure(TITLES[13]); gs=fig.add_gridspec(1,2,left=.085,right=.975,bottom=.15,top=.84,width_ratios=[1.15,1.15],wspace=.30)
     genes=list(dict.fromkeys(d.target_gene)); outcomes=["MCP_Johnston2019","Neale_insomnia_proxy","FinnGen_R11_OSA"]; olabs=["MCP","Neale proxy","OSA"]
     ax=fig.add_subplot(gs[0,0]); zmax=max(2,float(d.z.abs().quantile(.95))); norm=TwoSlopeNorm(vmin=-zmax,vcenter=0,vmax=zmax)
     for i,g in enumerate(genes):
         for j,o in enumerate(outcomes):
             q=d[(d.target_gene==g)&(d.outcome==o)]
-            if q.empty: ax.scatter(j,len(genes)-1-i,s=18,facecolor="white",edgecolor=GREY,lw=.6)
+            yy=len(genes)-1-i
+            if q.empty:
+                # A white underlay keeps both grid directions from showing through
+                # the open-circle state while preserving its original encoded size.
+                ax.scatter(j,yy,s=32,facecolor="white",edgecolor="white",lw=0,zorder=3)
+                ax.scatter(j,yy,s=18,facecolor="white",edgecolor=GREY,lw=.6,zorder=4)
             else:
                 r=q.iloc[0]; size=30+18*min(8,-math.log10(max(r.fdr_bh,1e-12)))
-                ax.scatter(j,len(genes)-1-i,s=size,c=[r.z],cmap="RdBu_r",norm=norm,edgecolor=INK,lw=.55)
-                ax.text(j,len(genes)-1-i,f"{r.beta:.2f}",ha="center",va="center",fontsize=4.3,fontweight="bold")
+                # Scatter size is an area in points squared.  Expand the white
+                # underlay slightly so the matrix grid terminates cleanly at the
+                # marker edge without altering the encoded marker area.
+                ax.scatter(j,yy,s=size+32,facecolor="white",edgecolor="white",lw=0,zorder=3)
+                ax.scatter(j,yy,s=size,c=[r.z],cmap="RdBu_r",norm=norm,edgecolor=INK,lw=.55,zorder=4)
+                # Place beta outside the circle.  The offset follows the marker's
+                # physical radius; the rightmost column points inward so labels
+                # remain within panel A and away from panel B.
+                marker_radius_pt=math.sqrt(size/math.pi)
+                label_sign=-1 if j==len(outcomes)-1 else 1
+                ax.annotate(
+                    f"{r.beta:.2f}",(j,yy),
+                    xytext=(label_sign*(marker_radius_pt+2.8),0),textcoords="offset points",
+                    ha="right" if label_sign<0 else "left",va="center",
+                    fontsize=4.3,fontweight="bold",zorder=5,
+                    bbox=dict(facecolor="white",edgecolor="none",pad=.16,alpha=.96),
+                )
     ax.set_xticks(range(3),olabs); ax.set_yticks(range(len(genes)),genes[::-1]); ax.set_xlim(-.55,2.55); ax.set_ylim(-.6,len(genes)-.4)
-    ax.grid(True,color=GRID,lw=.55); ax.tick_params(length=0); [sp.set_visible(False) for sp in ax.spines.values()]
-    panel_title(ax,"A","Outcome-effect evidence matrix","colour = signed z; area = -log10(FDR); text = beta")
+    ax.set_axisbelow(True); ax.grid(True,color=GRID,lw=.55,zorder=0); ax.tick_params(length=0); [sp.set_visible(False) for sp in ax.spines.values()]
+    panel_title(ax,"A","Outcome-effect evidence matrix")
     ax=fig.add_subplot(gs[0,1]); a=avail.sort_values(["eligible_genomewide_significant_HM3_cis_eQTL","gene"])
     yy=np.arange(len(a)); ok=a.eligible_genomewide_significant_HM3_cis_eQTL.astype(bool)
     ax.scatter(ok.astype(int),yy,s=45,c=[GREEN if x else GREY for x in ok],edgecolor=INK,lw=.55)
     ax.set_xlim(-.3,1.3); ax.set_xticks([0,1],["Not estimable","Estimable"]); ax.set_yticks(yy,a.gene)
     for i,r in a.reset_index(drop=True).iterrows(): ax.text(1.10 if r.eligible_genomewide_significant_HM3_cis_eQTL else .10,i,"drug" if r.requested_category=="drug_target" else "circadian",va="center",fontsize=4.5,color=MID)
-    panel_title(ax,"B","Target availability","green = genome-wide significant HM3 cis-eQTL available")
+    panel_title(ax,"B","Target availability")
     clean_axis(ax,"x")
-    return fig,d,[(PACKAGE/"13. results_drug_target"/"drug_target_mr_evidence_reclassified.tsv","single-SNP eQTL MR effects and FDR"),(PACKAGE/"13. results_drug_target"/"target_availability_summary.tsv","target estimability and interpretation boundary")]
+    return fig,d,[(mr_source,"single-SNP eQTL MR effects and FDR"),(availability_source,"target estimability and interpretation boundary")]
 
 
 def figure14(folder: Path):
@@ -804,7 +796,7 @@ def write_support_files(folder: Path,n:int,analysis:pd.DataFrame,sources:list[tu
     copied=[]
     for src,role in sources:
         if src.exists():
-            dst=folder/("source_"+src.name)
+            dst=folder/(src.name if src.name.startswith("source_") else "source_"+src.name)
             if src.resolve()!=dst.resolve(): shutil.copy2(src,dst)
             copied.append((dst.name,src,role))
     contract=f"""# {TITLES[n]} — figure contract
@@ -866,14 +858,6 @@ Run `python plot_Figure_S{n}.py` from this folder to regenerate the figure throu
         ("numeric_data_archived","PASS" if len(analysis)>=1 else "FAIL",str(len(analysis))),
         ("manual_visual_review","PENDING","requires final-size rendered-page inspection"),
     ]
-    if n == 8:
-        checks.extend([
-            ("requested_explanatory_lines_absent", "PASS", "2/2 removed from the rendered PDF"),
-            ("evidence_weighted_panel_widths", "PASS", "A:B = 1.15:1.00"),
-            ("title_band_compacted", "PASS", "gridspec top raised from 0.84 to 0.87"),
-            ("last_row_p_label_inside_plot", "PASS", "OSA -> MCP P label is placed above its marker and remains above the x-axis"),
-            ("panel_A_p_label_axis_clearance", "PASS", "P-value annotations shifted right by approximately 2 mm to clear the y-axis"),
-        ])
     pd.DataFrame(checks,columns=["check","status","detail"]).to_csv(folder/f"Figure_S{n}_automatic_qc.tsv",sep="\t",index=False)
 
 

@@ -1,0 +1,15 @@
+check	status	detail
+title_optical_position	PASS	Title moved downward by 9.185 pt relative to the previous PDF
+specified_subtitles_removed	PASS	Both requested panel subtitles are absent from the visible figure and PDF text layer
+panel_balance	PASS	Grid width ratios changed from 0.8:1.5 to 1.25:1.00; panel A now carries the larger share while B retains room for four audit columns
+panel_b_label_orientation	PASS	All four category labels are horizontal, centred, and wrapped to at most two lines
+marker_grid_occlusion	PASS	Opaque white underlays and foreground z-order fully mask horizontal and vertical grid lines beneath every blue circle and orange X marker
+categorical_states_preserved	PASS	Candidate counts 0/6/7; three Not estimable rows; all PPH0-PPH4 values remain missing
+canvas_size	PASS	180 x 108 mm
+png_600dpi_dimensions	PASS	(4251, 2551)
+tiff_600dpi_dimensions	PASS	(4251, 2551)
+pdf_exists	PASS	Figure_S12_coloc_eligibility.pdf; 52136 bytes; one page
+font_embedding	PASS	ArialMT and Arial-BoldMT embedded with ToUnicode maps
+source_mapping_present	PASS	1
+numeric_data_archived	PASS	3 rows; exact match to audited source table
+manual_visual_review	PASS	No clipping, overlap, invalid whitespace, or title displacement; A/B balance is visually coordinated and grid lines stop cleanly beneath all B-panel status markers at final physical size

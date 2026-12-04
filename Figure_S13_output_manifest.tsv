@@ -1,0 +1,15 @@
+file	bytes	role
+figure_engine.py	58169	latest reproducible plotting engine
+Figure_S13_analysis_data.csv	4079	supporting artifact
+Figure_S13_automatic_qc.tsv	1695	supporting artifact
+Figure_S13_caption.md	611	supporting artifact
+Figure_S13_drug_target_mr.pdf	56805	latest figure output
+Figure_S13_drug_target_mr.png	307588	latest figure output
+Figure_S13_drug_target_mr.svg	55135	latest figure output
+Figure_S13_drug_target_mr.tiff	731732	latest figure output
+Figure_S13_figure_contract.md	2232	supporting artifact
+Figure_S13_source_mapping.tsv	638	supporting artifact
+plot_Figure_S13.py	88	supporting artifact
+README.md	661	supporting artifact
+source_drug_target_mr_evidence_reclassified.tsv	4177	audited source data
+source_target_availability_summary.tsv	1392	audited source data

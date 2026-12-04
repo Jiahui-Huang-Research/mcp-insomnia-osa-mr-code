@@ -1,0 +1,11 @@
+﻿gene	requested_category	eligible_genomewide_significant_HM3_cis_eQTL	status	interpretation_boundary
+ARNTL	optional_circadian	True	Estimable	eQTLGen whole-blood expression proxy; not pQTL, drug dose, or clinical treatment evidence
+CLOCK	optional_circadian	True	Estimable	eQTLGen whole-blood expression proxy; not pQTL, drug dose, or clinical treatment evidence
+IL6	drug_target	True	Estimable	eQTLGen whole-blood expression proxy; not pQTL, drug dose, or clinical treatment evidence
+IL6R	drug_target	True	Estimable	eQTLGen whole-blood expression proxy; not pQTL, drug dose, or clinical treatment evidence
+PER1	optional_circadian	False	Not estimable	eQTLGen whole-blood expression proxy; not pQTL, drug dose, or clinical treatment evidence
+PER2	optional_circadian	False	Not estimable	eQTLGen whole-blood expression proxy; not pQTL, drug dose, or clinical treatment evidence
+PER3	optional_circadian	True	Estimable	eQTLGen whole-blood expression proxy; not pQTL, drug dose, or clinical treatment evidence
+TNF	drug_target	False	Not estimable	eQTLGen whole-blood expression proxy; not pQTL, drug dose, or clinical treatment evidence
+TNFRSF1A	drug_target	True	Estimable	eQTLGen whole-blood expression proxy; not pQTL, drug dose, or clinical treatment evidence
+TNFRSF1B	drug_target	True	Estimable	eQTLGen whole-blood expression proxy; not pQTL, drug dose, or clinical treatment evidence

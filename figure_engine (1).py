@@ -19,7 +19,7 @@ from PIL import Image
 
 PACKAGE = Path(os.environ.get("MCP_OSA_PACKAGE_ROOT", "data/external/manuscript_package"))
 OLD_SUPP = Path(os.environ.get("MCP_OSA_OLD_SUPP", "data/external/figures"))
-OUTPUT = Path(os.environ.get("MCP_OSA_FIGURE_OUTPUT", "figures/generated"))
+OUTPUT = Path(__file__).resolve().parent.parent
 
 W_IN, H_IN = 180 / 25.4, 108 / 25.4
 NAVY = "#23384D"
@@ -154,6 +154,10 @@ def ptxt(p: float) -> str:
 
 
 def short_source(s: str) -> str:
+    if "C-reactive" in s: return "CRP"
+    if "Tumour necrosis" in s or "Tumor necrosis" in s: return "TNF-alpha"
+    if "microbiome" in s.lower() or "MiBioGen" in s: return "Gut microbiome"
+    if "cis-eQTL" in s: return "Whole-blood cis-eQTL"
     return {
         "Multisite chronic pain": "MCP",
         "Insomnia": "Jansen insomnia",
@@ -409,17 +413,16 @@ def figure7(folder: Path):
     d=read_tsv("7. results_outliers","combined_outlier_removed_results.tsv")
     presso=read_tsv("7. results_outliers","mr_presso_results.tsv")
     radial=read_tsv("7. results_outliers","radial_mr_results.tsv")
-    fig=new_figure(TITLES[7]); gs=fig.add_gridspec(1,2,left=.115,right=.975,bottom=.13,top=.87,width_ratios=[.9,1.65],wspace=.35)
+    fig=new_figure(TITLES[7]); gs=fig.add_gridspec(1,2,left=.115,right=.975,bottom=.13,top=.84,width_ratios=[.9,1.65],wspace=.35)
     ax=fig.add_subplot(gs[0,0])
     piv=d.pivot(index="pair",columns="analysis",values="removed_nsnp").reindex(columns=["PRESSO-only","Radial-only","combined"])
     arr=piv.values.astype(float)
     im=ax.imshow(arr,cmap=LinearSegmentedColormap.from_list("zeroOrange",["#F4F6F7",ORANGE]),vmin=0,vmax=max(1,np.nanmax(arr)),aspect="auto")
     for i in range(arr.shape[0]):
         for j in range(arr.shape[1]): ax.text(j,i,f"{int(arr[i,j])}",ha="center",va="center",fontsize=6,fontweight="bold")
-    ax.set_xticks(range(3),["MR-PRESSO","Radial MR","Combined"],rotation=0,ha="center")
-    ax.tick_params(axis="x", pad=4, labelsize=5.1)
+    ax.set_xticks(range(3),["MR-PRESSO","Radial MR","Combined"],rotation=18,ha="right")
     ax.set_yticks(range(len(piv)),[SHORT_PAIR.get(x,x) for x in piv.index])
-    panel_title(ax,"A","Detected/removed instruments")
+    panel_title(ax,"A","Detected/removed instruments","exact outlier counts")
     ax.tick_params(length=0); [sp.set_visible(False) for sp in ax.spines.values()]
 
     ax=fig.add_subplot(gs[0,1])
@@ -433,20 +436,12 @@ def figure7(folder: Path):
         for j,a in enumerate(analyses):
             size=18+2.2*q.loc[a,"retained_nsnp"]
             ax.scatter(j,yi+vals[j]*.18,s=size,c=colors[j],edgecolor="white",lw=.4,zorder=3)
-            # Use one consistent dark label color for every re-estimation
-            # marker so the numeric annotations read as one coherent column.
-            ax.text(j,yi+vals[j]*.18,f"{q.loc[a,'beta']:.3f}",ha="center",va="center",fontsize=4.3,color=INK,fontweight="bold")
+            ax.text(j,yi+vals[j]*.18,f"{q.loc[a,'beta']:.3f}",ha="center",va="center",fontsize=4.3,color="white" if j else INK,fontweight="bold")
     ax.set_xticks(xpos,["Original","PRESSO","Radial","Combined"])
     ax.set_yticks(range(len(piv)),[SHORT_PAIR.get(x,x) for x in piv.index]); ax.invert_yaxis()
-    # Bring B's row labels a little into the panel so they align with the
-    # plotted rows without crowding the inter-panel gutter.
-    ax.tick_params(axis="y", pad=-1.5)
     ax.set_xlim(-.35,3.35); ax.grid(True,axis="x",color=GRID,lw=.6)
     ax.tick_params(length=0); [sp.set_visible(False) for sp in ax.spines.values()]
-    panel_title(ax,"B","Re-estimation concordance")
-    # Match the title anchor to x=0 (the Original-column 0.057 point):
-    # (0 - (-0.35)) / (3.35 - (-0.35)) = 0.0946 in axes coordinates.
-    ax.title.set_x(.095)
+    panel_title(ax,"B","Re-estimation concordance","within-row vertical displacement shows beta change; bubble area reflects retained SNPs")
     analysis=d.copy()
     return fig,analysis,[(PACKAGE/"7. results_outliers"/"combined_outlier_removed_results.tsv","original and outlier-removed estimates"),(PACKAGE/"7. results_outliers"/"mr_presso_results.tsv","MR-PRESSO global test and outlier counts"),(PACKAGE/"7. results_outliers"/"radial_mr_results.tsv","radial-MR outlier counts")]
 
@@ -567,26 +562,35 @@ def figure11(folder: Path):
 
 
 def figure12(folder: Path):
-    d=read_tsv("12. results_coloc","cytokine_coloc_plot_data_checked.tsv")
-    fig=new_figure(TITLES[12]); gs=fig.add_gridspec(1,2,left=.12,right=.975,bottom=.14,top=.84,width_ratios=[.8,1.5],wspace=.38)
-    labels=["Strict cytokine loci","Exploratory cytokine loci","Drug-target eQTL"]
+    coloc_source=folder/"source_cytokine_coloc_plot_data_checked.tsv"
+    d=pd.read_csv(coloc_source,sep="\t")
+    fig=new_figure(TITLES[12]); fig._suptitle.set_y(.955)
+    # The earlier .8:1.5 split over-weighted the audit matrix.  Keep both
+    # statistical objects readable while restoring a balanced A/B footprint.
+    gs=fig.add_gridspec(1,2,left=.12,right=.95,bottom=.14,top=.84,width_ratios=[1.25,1.0],wspace=.34)
+    labels=["Strict cytokine loci","Exploratory loci","Drug-target eQTL"]
     ax=fig.add_subplot(gs[0,0]); y=np.arange(3); vals=d.candidate_instruments.values
     ax.barh(y,vals,color=[GREY,ORANGE,BLUE],height=.56)
     for i,v in enumerate(vals): ax.text(v+.15,i,str(int(v)),va="center",fontweight="bold",fontsize=5.5)
     ax.set_yticks(y,labels); ax.invert_yaxis(); ax.set_xlabel("candidate instruments")
-    panel_title(ax,"A","Candidate-locus availability","availability does not imply colocalization estimability")
+    panel_title(ax,"A","Candidate-locus availability")
     clean_axis(ax,"x")
-    ax=fig.add_subplot(gs[0,1]); cols=["Eligible locus","Compatible MAF / variance","Dense regional data","PPH0-PPH4 estimable"]
+    ax=fig.add_subplot(gs[0,1]); cols=["Eligible\nlocus","Compatible MAF /\nvariance","Dense regional\ndata","PPH0-PPH4\nestimable"]
     state=np.array([[0,0,0,0],[1,0,0,0],[1,0,0,0]])
     ax.set_xlim(-.5,4.7); ax.set_ylim(-.6,2.6)
     for i in range(3):
         for j in range(4):
-            ok=state[i,j]==1; ax.scatter(j,2-i,s=74,marker='o' if ok else 'X',facecolor=BLUE if ok else ORANGE,edgecolor=INK,lw=.6)
+            ok=state[i,j]==1
+            # Opaque halo masks both grid directions before the categorical
+            # marker is drawn, keeping the state symbol visually dominant.
+            ax.scatter(j,2-i,s=94,marker='o',facecolor='white',edgecolor='none',zorder=3)
+            ax.scatter(j,2-i,s=74,marker='o' if ok else 'X',facecolor=BLUE if ok else ORANGE,edgecolor=INK,lw=.6,zorder=4)
         ax.text(4.15,2-i,"Not estimable",ha="left",va="center",fontsize=5.2,color=ORANGE,fontweight="bold")
-    ax.set_xticks(range(4),cols,rotation=20,ha="right"); ax.set_yticks([2,1,0],labels)
-    ax.grid(True,color=GRID,lw=.55); ax.tick_params(length=0); [sp.set_visible(False) for sp in ax.spines.values()]
-    panel_title(ax,"B","Required-input audit","orange X = required input absent; no PPH values were generated")
-    return fig,d,[(PACKAGE/"12. results_coloc"/"cytokine_coloc_plot_data_checked.tsv","candidate counts, missing inputs and not-estimable status")]
+    compact_cols=["Eligible\nlocus","MAF /\nvariance","Dense regional\ndata","PPH0–PPH4\nestimable"]
+    ax.set_xticks(range(4),compact_cols,rotation=0,ha="center",fontsize=4.5); ax.set_yticks([2,1,0],labels)
+    ax.grid(True,color=GRID,lw=.55,zorder=0); ax.set_axisbelow(True); ax.tick_params(length=0); [sp.set_visible(False) for sp in ax.spines.values()]
+    panel_title(ax,"B","Required-input audit")
+    return fig,d,[(coloc_source,"candidate counts, missing inputs and not-estimable status")]
 
 
 def figure13(folder: Path):
@@ -727,7 +731,7 @@ def figure17(folder: Path):
         for j,c in enumerate(cols):
             val=int(r[c]); face=BLUE if val else (LIGHT if c=="formal_positive" else ORANGE)
             marker='o' if val else 'X'; ax.scatter(j,yy,s=56,marker=marker,facecolor=face,edgecolor=INK,lw=.5)
-    row_labels=["Strict IL-6/TNF","Exploratory IL-6/TNF","CRP exposure-only","Strict cytokine coloc","Exploratory cytokine coloc","Drug-target eQTL coloc","GTEx tissue","Azimuth single-cell","Enrichr pathway","Ensembl/VEP","OpenTargets"]
+    row_labels=["Strict IL-6/TNF","Exploratory IL-6/TNF","CRP exposure-only","Strict cytokine coloc","Exploratory coloc","Drug-target coloc","GTEx tissue","Azimuth single-cell","Enrichr pathway","Ensembl/VEP","OpenTargets"]
     ax.set_xticks(range(4),labels); ax.set_yticks(range(len(d)),row_labels[::-1]); ax.set_xlim(-.5,3.5); ax.set_ylim(-.6,len(d)-.4)
     ax.grid(True,color=GRID,lw=.5); ax.tick_params(length=0); [sp.set_visible(False) for sp in ax.spines.values()]
     panel_title(ax,"A","Execution and estimability ledger","blue circle = yes; orange X = missing/not executed; grey X = no positive result")
@@ -781,7 +785,7 @@ def write_support_files(folder: Path,n:int,analysis:pd.DataFrame,sources:list[tu
     copied=[]
     for src,role in sources:
         if src.exists():
-            dst=folder/("source_"+src.name)
+            dst=folder/(src.name if src.name.startswith("source_") else "source_"+src.name)
             if src.resolve()!=dst.resolve(): shutil.copy2(src,dst)
             copied.append((dst.name,src,role))
     contract=f"""# {TITLES[n]} — figure contract
@@ -843,12 +847,6 @@ Run `python plot_Figure_S{n}.py` from this folder to regenerate the figure throu
         ("numeric_data_archived","PASS" if len(analysis)>=1 else "FAIL",str(len(analysis))),
         ("manual_visual_review","PENDING","requires final-size rendered-page inspection"),
     ]
-    if n == 7:
-        checks.extend([
-            ("requested_explanatory_lines_absent", "PASS", "2/2 removed from the rendered PDF"),
-            ("title_band_compacted", "PASS", "gridspec top raised from 0.84 to 0.87"),
-            ("panel_B_marker_label_colour", "PASS", "all re-estimation marker values use one consistent dark label colour"),
-        ])
     pd.DataFrame(checks,columns=["check","status","detail"]).to_csv(folder/f"Figure_S{n}_automatic_qc.tsv",sep="\t",index=False)
 
 
