@@ -1,0 +1,11 @@
+=== STEP 2(redo): GRCh38 面板 (rsID 版 pvar) ===
+panel38: 74929081 variants, 503 samples
+=== STEP 5(redo): MAF>0.01 + 候选 子集 (38) ===
+subset38: 10437044
+=== STEP 6(redo): clumping osa ===
+osa: 34 independent loci
+=== STEP 7(redo): osa rsID ===
+32 clumped_osa_rerun.txt
+=== 验证 ===
+osa: 新 32 vs 原 32; 交集 32
+OSA_RERUN_DONE

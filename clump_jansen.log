@@ -1,0 +1,35 @@
+PLINK v1.90b7.2 64-bit (11 Dec 2023)
+Options in effect:
+  --bfile subset37
+  --clump clump_in_jansen.txt
+  --clump-allow-overlap
+  --clump-kb 10000
+  --clump-p1 5e-8
+  --clump-r2 0.001
+  --memory 8000
+  --out clump_jansen
+
+Hostname: sandbox-a305cd61b788
+Working directory: /workspace/ldclump_rerun
+Start time: Sat Nov 14 22:08:25 2026
+
+Random number seed: 1794694105
+16384 MB RAM detected; reserving 8000 MB for main workspace.
+9588758 variants loaded from .bim file.
+503 people (240 males, 263 females) loaded from .fam.
+Using 1 thread (no multithreaded calculations invoked).
+Before main variant filters, 503 founders and 0 nonfounders present.
+Calculating allele frequencies... done.
+Total genotyping rate is in [0.9999995, 1).
+9588758 variants and 503 people pass filters and QC.
+Note: No phenotypes present.
+--clump: 160 clumps formed from 247 top variants.
+Results written to clump_jansen.clumped .
+
+End time: Sat Nov 14 22:08:37 2026
+46%47%48%49%50%51%52%53%54%55%56%57%58%59%60%61%62%63%64%65%66%67%68%69%70%71%72%73%74%75%76%77%78%79%80%81%82%83%84%85%86%87%88%89%90%91%92%93%94%95%96%97%98%99% done.
+Total genotyping rate is in [0.9999995, 1).
+9588758 variants and 503 people pass filters and QC.
+Note: No phenotypes present.
+--clump: 160 clumps formed from 247 top variants.
+Results written to clump_jansen.clumped .

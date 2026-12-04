@@ -1,0 +1,50 @@
+=== STEP 1: GRCh37 面板 (1000G phase3, EUR, 位置ID) ===
+chr1: 6437262 variants
+chr2: 7047141 variants
+chr3: 5803225 variants
+chr4: 5702765 variants
+chr5: 5238706 variants
+chr6: 4997829 variants
+chr7: 4692916 variants
+chr8: 4572517 variants
+chr9: 3542185 variants
+chr10: 3971844 variants
+chr11: 4024959 variants
+chr12: 3848775 variants
+chr13: 2843476 variants
+chr14: 2641439 variants
+chr15: 2412457 variants
+chr16: 2682658 variants
+chr17: 2317399 variants
+chr18: 2255683 variants
+chr19: 1822254 variants
+chr20: 1803869 variants
+chr21: 1099164 variants
+chr22: 1097199 variants
+merged37: 80855715 variants
+=== STEP 2: GRCh38 面板 (plink2 resources, EUR=phase3 同一 503 样本) ===
+panel38: 74929081 variants, 503 samples
+=== STEP 3: 候选位点 (P<5e-8) ===
+   251 cand_jansen_full.tsv
+  1776 cand_mcp_full.tsv
+  2058 cand_osa_full.tsv
+  4085 total
+=== STEP 4: 候选 -> 面板 ID 匹配（流式）===
+cand_jansen_full.tsv: 247/250 matched to panel
+cand_mcp_full.tsv: 1727/1775 matched to panel
+=== STEP 5: MAF>0.01 + 候选 子集 ===
+subset37: 9588758, subset38: 11516213
+=== STEP 6: clumping (r2<0.001, 10Mb) ===
+jansen: 162 independent loci
+mcp: 46 independent loci
+/workspace/sens/rerun_clumping_full.sh: line 88: clump_osa.clumped: No such file or directory
+osa: -1 independent loci
+=== STEP 7: clumped 面板ID -> rsID ===
+jansen: 160 rsIDs from 160 panel IDs
+mcp: 44 rsIDs from 44 panel IDs
+awk: fatal: cannot open file `clump_osa.clumped' for reading: No such file or directory
+=== 验证：与现存列表比对 ===
+jansen: 新 160 vs 原 160; 交集 160
+mcp: 新 44 vs 原 44; 交集 44
+osa: 新 0 vs 原 32; 交集 0
+CLUMP_FULL_RERUN_DONE
