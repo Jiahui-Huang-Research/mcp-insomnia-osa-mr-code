@@ -1,0 +1,17 @@
+file	bytes	role
+figure_engine.py	57758	supporting artifact
+Figure_S2_analysis_data.csv	8661	supporting artifact
+Figure_S2_automatic_qc.tsv	437	supporting artifact
+Figure_S2_caption.md	561	supporting artifact
+Figure_S2_figure_contract.md	1787	supporting artifact
+Figure_S2_instrument_strength_profiles.pdf	62617	figure output
+Figure_S2_instrument_strength_profiles.png	396463	figure output
+Figure_S2_instrument_strength_profiles.svg	80117	figure output
+Figure_S2_instrument_strength_profiles.tiff	1058428	figure output
+Figure_S2_output_manifest.tsv	890	supporting artifact
+Figure_S2_source_mapping.tsv	840	supporting artifact
+plot_Figure_S2.py	87	supporting artifact
+README.md	657	supporting artifact
+source_Jansen_insomnia_public_instruments.csv	4289	supporting artifact
+source_MCP_instruments.csv	1184	supporting artifact
+source_OSA_instruments.csv	2252	supporting artifact

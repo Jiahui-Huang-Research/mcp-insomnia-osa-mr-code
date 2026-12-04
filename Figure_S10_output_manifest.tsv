@@ -1,0 +1,15 @@
+file	bytes	role
+figure_engine.py	57498	latest reproducible plotting engine
+Figure_S10_analysis_data.csv	760	supporting artifact
+Figure_S10_automatic_qc.tsv	1373	supporting artifact
+Figure_S10_caption.md	576	supporting artifact
+Figure_S10_cytokine_crp_mr.pdf	51789	latest figure output
+Figure_S10_cytokine_crp_mr.png	209808	latest figure output
+Figure_S10_cytokine_crp_mr.svg	20610	latest figure output
+Figure_S10_cytokine_crp_mr.tiff	799906	latest figure output
+Figure_S10_figure_contract.md	1789	supporting artifact
+Figure_S10_source_mapping.tsv	620	supporting artifact
+plot_Figure_S10.py	88	supporting artifact
+README.md	670	supporting artifact
+source_crp_mr_results.tsv	439	audited source data
+source_mechanism_negative_evidence_summary_checked.tsv	947	audited source data

@@ -1,0 +1,16 @@
+file	bytes	role
+figure_engine.py	59263	supporting artifact
+Figure_S3_analysis_data.csv	1261	supporting artifact
+Figure_S3_automatic_qc.tsv	895	supporting artifact
+Figure_S3_caption.md	578	supporting artifact
+Figure_S3_figure_contract.md	1869	supporting artifact
+Figure_S3_ldsc_input_quality_precision.pdf	55142	figure output
+Figure_S3_ldsc_input_quality_precision.png	294589	figure output
+Figure_S3_ldsc_input_quality_precision.svg	31015	figure output
+Figure_S3_ldsc_input_quality_precision.tiff	827726	figure output
+Figure_S3_output_manifest.tsv	836	supporting artifact
+Figure_S3_source_mapping.tsv	628	supporting artifact
+plot_Figure_S3.py	87	supporting artifact
+README.md	668	supporting artifact
+source_ldsc_global_results_checked.tsv	1252	supporting artifact
+source_ldsc_input_summary_stats_info.tsv	910	supporting artifact

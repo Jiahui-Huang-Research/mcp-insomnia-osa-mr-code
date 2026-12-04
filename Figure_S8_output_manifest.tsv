@@ -1,0 +1,17 @@
+file	bytes	role
+figure_engine.py	59386	supporting artifact
+Figure_S8_analysis_data.csv	1560	supporting artifact
+Figure_S8_automatic_qc.tsv	836	supporting artifact
+Figure_S8_axisclear_render-1.png	58845	figure output
+Figure_S8_bmi_exclusion_sensitivity.pdf	52481	figure output
+Figure_S8_bmi_exclusion_sensitivity.png	260696	figure output
+Figure_S8_bmi_exclusion_sensitivity.svg	25755	figure output
+Figure_S8_bmi_exclusion_sensitivity.tiff	770290	figure output
+Figure_S8_caption.md	576	supporting artifact
+Figure_S8_figure_contract.md	1569	supporting artifact
+Figure_S8_final_render-1.png	58798	figure output
+Figure_S8_output_manifest.tsv	930	supporting artifact
+Figure_S8_source_mapping.tsv	417	supporting artifact
+plot_Figure_S8.py	87	supporting artifact
+README.md	663	supporting artifact
+source_Supplementary Figure S8. BMI adiposity-associated SNP exclusion sensitivity - source data.csv	1571	supporting artifact

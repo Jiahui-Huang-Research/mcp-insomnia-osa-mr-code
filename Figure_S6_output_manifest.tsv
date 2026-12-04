@@ -1,0 +1,16 @@
+file	bytes	role
+figure_engine.py	56992	supporting artifact
+Figure_S6_analysis_data.csv	17368	supporting artifact
+Figure_S6_automatic_qc.tsv	551	supporting artifact
+Figure_S6_caption.md	531	supporting artifact
+Figure_S6_figure_contract.md	1716	supporting artifact
+Figure_S6_funnel_diagnostics.pdf	56762	figure output
+Figure_S6_funnel_diagnostics.png	441088	figure output
+Figure_S6_funnel_diagnostics.svg	82798	figure output
+Figure_S6_funnel_diagnostics.tiff	901042	figure output
+Figure_S6_output_manifest.tsv	808	supporting artifact
+Figure_S6_source_mapping.tsv	608	supporting artifact
+plot_Figure_S6.py	87	supporting artifact
+README.md	647	supporting artifact
+source_funnel_plot_data_all_directions.tsv	17382	supporting artifact
+source_primary_mr_results_v2_checked.tsv	2265	supporting artifact

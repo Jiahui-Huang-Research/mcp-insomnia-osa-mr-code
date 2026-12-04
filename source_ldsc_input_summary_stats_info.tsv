@@ -1,0 +1,5 @@
+﻿source_id	phenotype	sample_size	sample_definition	full_summary_available	PMID	provenance	analysis_boundary
+GCST008512	Multisite chronic pain	387649	387,649 British ancestry individuals	True	31194737	verified_local_official_api_cache	MCP full summary used for LDSC/outcome extraction
+GCST007988	Insomnia	1331010	651,923 European ancestry males, 679,087 European ancestry females	False	30804565	live_official_api	Public significant associations only; Jansen liability instruments only
+UKB_Neale_field1200	Insomnia proxy (UK Biobank field 1200)	360738	Neale Lab UKB imputed v3 both sexes; n_complete_samples=360,738 in the source file	True	NA	local audited full-summary file	Always labelled Neale insomnia proxy; never Jansen
+FinnGen_R11_G6_SLEEPAPNO	Sleep apnoea	451684	50,200 cases; 401,484 controls	True	NA	FinnGen R11 endpoint manifest and full-summary file	SAIGE/log-odds outcome scale; R11 endpoint
