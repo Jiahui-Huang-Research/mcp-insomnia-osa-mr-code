@@ -1,5 +1,0 @@
-exposure	outcome	pair	outlier_count	status
-MCP_Johnston2019	Neale_insomnia_proxy	MCP -> Neale insomnia proxy	5	Complete
-Jansen_insomnia_liability	MCP_Johnston2019	Jansen insomnia liability -> MCP	8	Complete
-MCP_Johnston2019	FinnGen_R11_OSA	MCP -> FinnGen R11 OSA	1	Complete
-FinnGen_R11_OSA	MCP_Johnston2019	FinnGen R11 OSA -> MCP	6	Complete

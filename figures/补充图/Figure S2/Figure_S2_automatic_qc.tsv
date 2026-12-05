@@ -1,0 +1,9 @@
+check	status	detail
+title_centered_at_top	PASS	Figure S2. Core instrument-strength profiles
+canvas_size	PASS	180 x 108 mm
+png_600dpi_dimensions	PASS	(4251, 2551)
+tiff_600dpi_dimensions	PASS	(4251, 2551)
+pdf_exists	PASS	62617
+source_mapping_present	PASS	3
+numeric_data_archived	PASS	81
+manual_visual_review	PASS	final-size rendered page inspected; C y-axis title shifted right by approximately 2 mm and remains clear of the spine

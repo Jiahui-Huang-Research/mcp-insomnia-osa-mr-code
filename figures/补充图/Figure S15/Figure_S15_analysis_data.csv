@@ -1,0 +1,335 @@
+rsid,disease_trait,study_accession,pubmedid,p_value,effect,reported_gene,source,annotation_role,category
+rs2183271,Educational attainment (MTAG),,30038396,2e-09,0.0083,Intergenic,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs11672660,Body mass index,,30239722,7.000000000000001e-60,0.0338,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs6478241,Hippocampal subfield CA4 volume,,30279459,4e-10,3.18,ASTN2,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Skeletal/body size
+rs6478241,Dentate gyrus granule cell layer volume,,30279459,1e-10,3.8,ASTN2,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Skeletal/body size
+rs11672660,Body mass index,,30239722,7.000000000000001e-60,0.0338,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs11599236,Depressed affect,,29942085,3e-11,0.01585,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs11126666,Body mass index,,28892062,1e-13,0.019,KCNK3,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs1620977,Educational attainment (years of education),,30595370,8e-20,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs6966540,Heel bone mineral density,,30598549,2e-11,0.0128737,DYNC1I1,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Skeletal/body size
+rs1038093,Age of smoking initiation (MTAG),,30643251,2e-08,0.00851711,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs4702,Number of sexual partners,,30643258,6e-17,0.019928893,FES,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs9940128,Metabolic syndrome,,22399527,2e-09,0.09,FTO,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs10758593,Type 1 diabetes,,18840781,3e-06,1.13,GLIS3,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs4702,Schizophrenia,,25056061,8e-14,1.0845987,"FES, FURIN, MAN2A2",GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs11672660,Hip circumference,,25673412,1e-06,0.0286,GIPR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Age at first sexual intercourse,,27089180,3e-10,0.0243427,FURIN,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs6478241,Migraine without aura,,27322543,1e-10,1.14,ASTN2,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs6478241,Migraine,,27322543,1e-12,1.05,ASTN2,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs5877,Subjective well-being (MTAG),,29292387,2e-08,0.011,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs11672660,Body mass index,,29381148,2e-09,0.0063,GIPR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs7040224,Educational attainment (years of education),,30038396,6e-23,0.0149,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs6966540,Heel bone mineral density,,30048462,5e-24,0.0212756,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Skeletal/body size
+rs11126666,Body mass index,,30108127,5e-11,0.019,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs2183271,Educational attainment (years of education),,30038396,2e-08,0.0084,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs11599236,Educational attainment (years of education),,30038396,1e-13,0.0106,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs9940128,Waist-hip ratio,,30239722,6e-112,0.0386,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs10761247,Body mass index,,30239722,5e-11,0.0113,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs11126666,"Parental longevity (combined parental attained age, Martingale residuals)",,29227965,5e-06,0.0117,KCNK3,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Feeling hurt,,29500382,2e-09,6.0,VPS33B,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs1620977,General cognitive ability,,29844566,3e-11,6.661,NEGR1,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs11599236,Feeling miserable,,29500382,2e-12,7.05,SORCS3,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs11599236,Depression (broad),,29662059,8e-08,0.0065,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs4702,General risk tolerance (MTAG),,30643258,3e-09,0.007,FURIN,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs11126666,Medication use (calcium channel blockers),,31015401,7.000000000000001e-31,0.106201254,KCNK3,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs11599236,Mood instability,,31168069,5e-10,0.00729463,SORCS3,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs197422,Multisite chronic pain,,31194737,2e-09,0.015,KCND3,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs4852567,Multisite chronic pain,,31194737,4e-08,0.0149,CTNNA2,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs7628207,Multisite chronic pain,,31194737,8e-10,0.0195,"RNF123, AMIGO3, GMPPB",GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs6926377,Multisite chronic pain,,31194737,8e-09,0.0155,UTRN,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs6966540,Multisite chronic pain,,31194737,3e-08,0.0139,DYNC1I1,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs6478241,Multisite chronic pain,,31194737,3e-09,0.0149,ASTN2,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs2183271,Multisite chronic pain,,31194737,3e-08,0.014,MLLT10,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs11599236,Multisite chronic pain,,31194737,3e-08,0.0138,SORCS3,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs1443914,Multisite chronic pain,,31194737,3e-11,0.0162,AL450423.1,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs12435797,Multisite chronic pain,,31194737,4e-08,0.0173,NUMB,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs285026,Multisite chronic pain,,31194737,2e-08,0.0138,MON1B,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs11079993,Multisite chronic pain,,31194737,6e-12,0.0173,snoZ178,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs2424248,Multisite chronic pain,,31194737,4e-10,0.023,SLC24A3,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs9940128,Body mass index,,31217584,9e-16,0.05303515,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs6478241,Migraine,,22683712,4e-08,1.16,ASTN2,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs523096,Glaucoma,,22792221,5e-11,2.13,"CDKN2BAS, CDK2NA, CDKN2B",GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs10758593,Type 2 diabetes,,22885922,6e-07,1.08,GLIS3,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs10758593,Type 2 diabetes,,22885922,3e-07,1.06,GLIS3,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs9940128,Body mass index,,23669352,4.0000000000000004e-23,0.083,FTO,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs6478241,Migraine without aura,,23793025,1e-07,1.12,ASTN2,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs6478241,Migraine - clinic-based,,23793025,1e-09,1.16,ASTN2,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs1064213,Body mass index,,30595370,9e-14,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs524859,Insomnia,,30804565,1e-12,1.0449321,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs6589988,Insomnia,,30804565,5e-09,1.0384216,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs647905,Insomnia,,30804565,3e-08,1.034,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs1167132,Insomnia,,30804565,9e-09,1.036,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs4702,Insomnia,,30804565,5e-09,1.059322,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs17005118,Sleep duration (short sleep),,30846698,3e-09,1.03,PRKG2,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs908668,Insomnia,,30804565,1e-11,1.051,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs6019663,Insomnia,,30804565,6e-10,1.041,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs2838787,Insomnia,,30804565,8e-09,1.0362694,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs17223714,Insomnia,,30804565,2e-09,1.074,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs4238755,Insomnia,,30804565,2e-10,1.0438414,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs2447094,Insomnia,,30804565,3e-08,1.0341262,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs4643373,Insomnia,,30804565,2e-10,1.042,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs9527083,Insomnia,,30804565,1.9999999999999998e-32,1.0787487,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs11149313,Insomnia,,30804565,2e-09,1.041,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs2389631,Insomnia,,30804565,2e-10,1.0405828,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs715338,Insomnia,,30804565,8e-12,1.042,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs1038093,Insomnia,,30804565,2e-10,1.04,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs4702,Insomnia,,30804565,7e-16,1.049318,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs1064213,"Allergic disease (asthma, hay fever or eczema)",,29083406,5e-12,1.035,PLCL1,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Immune/inflammatory
+rs4643373,"Coronary artery disease (myocardial infarction, percutaneous transluminal coronary angioplasty, coronary artery bypass grafting, angina or chromic ischemic heart disease)",,28714975,1e-06,1.05,UBE2Z,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Cardiovascular
+rs1064213,Morning person,,30696823,4e-31,1.0425,PLCL1,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs1064213,Chronotype,,30696823,4e-31,1.0454004,PLCL1,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs1620977,Autism and major depressive disorder (MTAG),,30804558,7e-09,0.056,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs10865954,Insomnia symptoms (never/rarely vs. sometimes/usually),,30804566,5e-09,1.02,KLHDC8B,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs10947690,Insomnia symptoms (never/rarely vs. sometimes/usually),,30804566,8e-07,1.02,MDGA1,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs17643634,Insomnia,,30804565,5e-09,1.0604454,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs715338,Insomnia,,30804565,2e-08,1.043,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs10865954,Insomnia symptoms (never/rarely vs. usually),,30804566,2e-09,1.02,KLHDC8B,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs10947690,Insomnia symptoms (never/rarely vs. usually),,30804566,3e-08,1.02,MDGA1,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs10947690,Insomnia,,30804565,2e-08,1.049318,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs1620977,Insomnia,,30804565,2e-14,1.053,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs8180457,Insomnia,,30804565,1e-11,1.0570824,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs6888135,Insomnia,,30804565,1e-10,1.039,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs4502882,Insomnia,,30804565,8e-10,1.0395011,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs10947690,Insomnia,,30804565,4e-12,1.048218,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs2388840,Insomnia,,30804565,1e-09,1.0373445,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs1064213,Insomnia,,30804565,6e-10,1.0373445,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs7599697,Insomnia,,30804565,5e-09,1.0373445,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs10865954,Insomnia,,30804565,2e-11,1.043,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs17025198,Insomnia,,30804565,2e-08,1.042,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs17005118,Insomnia,,30804565,6e-10,1.043,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs11722569,Insomnia,,30804565,3e-08,1.035,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs17223714,Insomnia,,30804565,2e-10,1.047,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs16903122,Insomnia,,30804565,9e-16,1.057,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs728017,Insomnia,,30804565,1e-08,1.0351967,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs4709655,Insomnia,,30804565,3e-09,1.0559661,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs940780,Insomnia,,30804565,8e-10,1.039,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs17520265,Insomnia,,30804565,3e-08,1.0952903,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs6967168,Insomnia,,30804565,1e-10,1.0449321,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs11599236,Well-being spectrum (multivariate analysis),,30643256,1e-15,0.007442469,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs10865954,Insomnia,,30804565,4e-09,1.047,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs5877,Insomnia,,30804565,1e-08,1.037,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs11119409,Insomnia,,30804565,1e-08,1.0351967,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs7566062,Insomnia,,30804565,1e-16,1.061,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs17643634,Insomnia,,30804565,1e-13,1.0615711,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs10758593,Insomnia,,30804565,5e-09,1.0362694,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs10756571,Insomnia,,30804565,2e-08,1.037,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs4090240,Insomnia,,30804565,8e-09,1.0395011,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs1927902,Insomnia,,30804565,1e-14,1.054,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs7040224,Insomnia,,30804565,4e-09,1.038,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs1620977,Relative fat intake,,34426670,3e-09,0.1238,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Number of sexual partners in opposite-sex sexual behavior,,34426668,2e-13,0.278666,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Number of sexual partners in opposite-sex sexual behavior,,34426668,3e-13,0.146036,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Age at first sexual intercourse,,34211149,1e-16,0.0172063,FURIN,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Externalizing behaviour (multivariate analysis),,34446935,1.0000000000000001e-23,0.012,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs11981973,Body mass index,,34594039,6e-14,0.0299262,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs11672660,Blood urea nitrogen levels,,34594039,1e-10,0.0257259,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Cortical thickness,,34560273,1e-17,,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs11126666,Body mass index,,25673413,1e-09,0.021,KCNK3,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs11126666,Body mass index,,25673413,1e-08,0.026,KCNK3,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs11126666,Body mass index,,25673413,1e-09,0.02,KCNK3,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs11672660,Hip circumference,,25673412,7e-10,0.028,GIPR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs11672660,Body mass index,,26426971,3e-16,0.028914098,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs4702,Schizophrenia,,26198764,3e-12,1.0752687,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs11672660,Body mass index,,28448500,1e-10,0.0305,GIPR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs11672660,Body mass index,,28448500,3e-09,0.0294,GIPR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs11672660,Body mass index (joint analysis main effects and physical activity interaction),,28448500,4e-07,,GIPR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs11672660,Body mass index (joint analysis main effects and physical activity interaction),,28448500,3e-09,,GIPR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs11672660,Body mass index,,28448500,3e-07,0.0312,GIPR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs4702,Autism spectrum disorder or schizophrenia,,28540026,1e-10,1.0638298,"FES, FURIN",GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs11672660,Body mass index in physically active individuals,,28448500,8e-06,0.0366,GIPR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs11672660,Body mass index in physically active individuals,,28448500,2e-09,0.0321,GIPR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs1064213,Morning person,,30595370,1e-11,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Schizophrenia,,31740837,2e-15,1.077238,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs2388840,Bipolar disorder or major depressive disorder,,31926635,6e-08,,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs4702,"Anorexia nervosa, attention-deficit/hyperactivity disorder, autism spectrum disorder, bipolar disorder, major depression, obsessive-compulsive disorder, schizophrenia, or Tourette syndrome (pleiotropy)",,31835028,2e-11,,"FURIN, FES",GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs1620977,Bipolar disorder or body mass index,,31754094,9e-13,0.024,NEGR1,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs1620977,Body mass index,,31888951,3e-06,0.5819,NEGR1,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs1064213,Body mass index,,31669095,3e-13,,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs11599236,Neuroticism,,30595370,7e-08,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs1620977,Household income (MTAG),,31844048,1e-08,0.013100909,NEGR1,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs1620977,Fruit consumption,,32066663,1e-18,0.0240833,NEGR1,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs1620977,Endometriosis or depression (pleiotropy),,32959083,1e-08,0.02653,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs10507084,Obstructive sleep apnea (BMI adjusted),,33243845,1e-09,1.12,"RMST, NEDD1",GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs715338,Intraocular pressure,,32352494,3e-08,0.08,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs11599236,Help-seeking from a GP,,32231276,3e-08,1.0298661,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs10758593,Facial morphology (segment 3),,33288918,6e-14,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Appendicular lean mass,,33097823,6e-13,0.0137,FES,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs11672660,Blood urea nitrogen levels,,34594039,5e-62,0.039,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs1064213,Weight,,34594039,2e-13,0.0126,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs4702,Language functional connectivity,,34929384,4e-13,7.263552,FURIN,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Vertex-wise sulcal depth,,34910505,7.000000000000001e-75,18.31,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs1620977,Educational attainment,,34855049,2e-15,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs2183271,Educational attainment,,34855049,3e-08,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs4702,Vertex-wise cortical thickness,,34910505,6e-19,8.89,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs1038093,Post-traumatic stress disorder (phenotype risk score),,35181757,4e-08,0.011470483,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs11599236,Peripheral artery disease or total cholesterol (pleiotropy),,35186008,2e-08,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs4702,Bipolar disorder (MTAG),,33479212,1e-10,0.07342183,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Schizophrenia (MTAG),,33479212,6e-13,0.08233309,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs11599236,Neuropsychiatric disorders,,33479212,6e-10,6.185,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Neuropsychiatric disorders,,33479212,5e-09,5.835,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs6478241,Multisite chronic pain,,33830993,7e-09,,ASTN2,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs2183271,Multisite chronic pain,,33830993,4e-08,,MLLT10,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs11599236,Multisite chronic pain,,33830993,3e-08,,SORCS3,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs1443914,Multisite chronic pain,,33830993,5e-10,,"RN7SL618P, AL450423.1",GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs11079993,Multisite chronic pain,,33830993,5e-09,0.021,"CA10, snoZ178",GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs6926377,Multisite chronic pain,,33830993,7e-09,,UTRN,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs6966540,Multisite chronic pain,,33830993,1e-08,,DYNC1I1,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs4852567,Multisite chronic pain,,33830993,4e-08,,CTNNA2,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs4702,Childhood maltreatment,,33740410,1e-13,0.026,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs6478241,Brain shape (segment 1),,33821002,5e-16,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Major depressive disorder,,34045744,3e-19,0.0241,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs7567133,Plateletcrit,,32888494,7e-10,0.018866785,SLC9A2,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Bipolar disorder,,34002096,4e-09,1.05897,FURIN,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs6478241,HippSubfield rh volume CA4-head,,33875891,5e-11,0.066,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Skeletal/body size
+rs1038093,Major depressive disorder,,34045744,1e-09,0.0184,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs9940128,Tea difference liking,,35585065,8e-14,0.02701,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs2183271,F-sharp flavour liking (derived food-liking factor),,35585065,2e-08,0.05193,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs5877,Subjective well-being,,35589828,7e-08,0.009648297,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Schizophrenia,,31268507,2e-11,,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs4702,"Cognitive ability, years of educational attainment or schizophrenia (pleiotropy)",,31374203,3e-11,0.01349165,FURIN,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs2388840,Depressive symptoms (MTAG),,32606422,1e-08,,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs7628207,Genetically independent pain phenotypes (GIP1),,32587327,2e-10,0.023007534,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs4702,Bipolar disorder (MTAG),,32606422,5e-11,,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs2183271,Breast cancer (male),,32785646,3e-07,1.22,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Schizophrenia (MTAG),,32606422,8e-14,,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs4702,Schizophrenia (MTAG),,32606422,5e-12,,NR,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs4702,Schizophrenia,,35396580,6e-25,1.08307,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs4702,Childhood maltreatment,,35304435,4e-12,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs524859,Body fat percentage (adjusted for testosterone and SHBG),,37867527,2e-09,0.11,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs6478241,Pain (pleiotropy),,37844115,7e-13,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs11599236,Pain (pleiotropy),,37844115,2e-09,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs11599236,Frailty (General Factor),,40759756,7e-10,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs11672660,Body mass index or breast cancer (pleiotropy),,40874817,2e-21,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs8065669,Body size or adipose distribution (multivariate analysis),,40796553,6e-23,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs2183271,Arm fat ratio or breast cancer (pleiotropy),,40874817,6e-14,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs2183271,Abdominal subcutaneous adipose tissue or breast cancer (pleiotropy),,40874817,1e-11,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs1245133,Substance use disorder,,41057643,1e-08,5.673,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs647905,Substance use disorder,,41057643,2e-14,7.655,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs4702,Substance use disorder,,41057643,4e-10,6.264,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs7566062,Insomnia,,35835914,1e-19,0.01,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs2183271,Educational attainment,,35361970,7e-14,0.00818119,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs6430612,Response of lumbar spine BMD to teriparatide in osteoporosis,,36941031,9e-09,0.35,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs11981973,Body mass index,,36581621,1e-09,0.0123,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs1064213,Body mass index,,36581621,1.0000000000000001e-23,0.0132,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs7566062,Insomnia,,35835914,2e-08,0.009,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs1443914,Insomnia,,35835914,4.0000000000000004e-24,0.013,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs4702,Insomnia,,35835914,3e-15,0.01,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs6888135,Insomnia,,35835914,7e-09,0.005,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs11126666,Body mass index,,36581621,8e-09,0.0095,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs728017,Insomnia,,35835914,2e-08,0.005,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs4709655,Insomnia,,35835914,3e-10,0.009,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs11126666,Treatment effectiveness of angiotensin II receptor blocker in hypertension,,37151119,3e-06,1.12,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Opioid use disorder (MTAG),,37156939,1e-11,0.02302296,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Cannabis use disorder (MTAG),,37156939,5e-08,0.01649835,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs1620977,Insomnia,,35835914,2e-18,0.012,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs1064213,Insomnia,,35835914,7e-13,0.009,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs4702,Alcohol use disorder (MTAG),,37156939,4e-09,0.01631562,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs17520265,Insomnia,,35835914,2e-08,0.018,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs1620977,Insomnia,,35835914,2e-14,0.011,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs10865954,Insomnia,,35835914,1e-13,0.009,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs11672660,Body mass index (MTAG),,36376304,1e-58,0.03367,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs11672660,Blood urea nitrogen levels,,36329257,4e-41,0.262296,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Insomnia,,35835914,3.0000000000000003e-31,0.011,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs6926377,Educational attainment,,35361970,1e-12,0.0080678,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs4702,Opioid use disorder (broad),,36171425,3e-10,1.0692,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs11149313,Insomnia,,35835914,3e-11,0.007,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs4643373,Insomnia,,35835914,4e-11,0.007,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs4702,Opioid use disorder,,36171425,3e-10,6.288,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Opioid use disorder (broad),,36171425,8e-10,5.473,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs1620977,Insomnia,,35835914,1e-31,0.012,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs4702,Common executive function,,36150907,3e-09,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Whole brain restricted directional diffusion (multivariate analysis),,35505052,7e-17,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs2389631,Opioid use disorder (MTAG),,35879402,3e-08,5.61,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs6966540,Surgical knee osteoarthritis,,36376028,2e-10,1.07,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Immune/inflammatory
+rs10865954,Insomnia,,35835914,2e-17,0.008,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs1064213,Insomnia,,35835914,3e-16,0.008,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs4702,Risk-taking behavior (multivariate analysis),,36324656,5e-12,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs10756571,Insomnia,,35835914,1e-08,0.006,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs6019663,Insomnia,,35835914,3e-12,0.007,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs4643373,C-reactive protein levels (MTAG),,36376304,1e-15,0.017614,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs11672660,Body mass index,,35945198,1e-06,0.07,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs524859,Insomnia,,35835914,8e-13,0.007,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs11599236,Lifetime major depressive disorder (AutoComplete Impute and observed),,37985818,2e-09,0.0151854,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs11672660,Kidney stone disease,,37787550,4e-09,1.08,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs10758593,Gestational diabetes mellitus,,37779084,8e-08,0.09,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs11599236,Lifetime major depressive disorder (SoftImpute and observed),,37985818,4e-08,0.0137847,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs11599236,Lifetime major depressive disorder (MTAG),,37985818,9e-11,0.030329058,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs11599236,Lifetime major depressive disorder (MTAG),,37985818,4e-09,0.030257339,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs4702,Cannabis use disorder (MTAG),,37985822,3e-08,0.018,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs728017,Major depressive disorder (broad),,38177345,4e-06,0.0149,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs4643373,Myocardial infarction,,38072966,2e-08,1.048,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Major depressive disorder (broad),,38177345,8e-08,0.0173,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs4702,Schizophrenia or breast cancer (pleiotropy),,37467357,2e-22,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs4702,Schizophrenia or ER positive breast cancer (pleiotropy),,37467357,1e-22,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs10947690,Depression,,37464041,9e-09,0.0189994,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs4702,Depression,,37464041,2e-12,0.0197046,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs728017,Depression,,37464041,9e-11,0.0187955,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs11599236,Personality traits or cognitive traits (multivariate analysis),,37365406,3e-19,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs4702,Personality traits or cognitive traits (multivariate analysis),,37365406,1e-12,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs8065669,Glycine levels,,38448586,3e-12,0.0335,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs10758593,Glutamine levels,,38448586,8e-15,0.0316,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs10761247,Household income,,39875632,1e-08,0.0121,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs1620977,Occupational income,,39875632,9e-12,0.0169,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4090240,Retinal thickness (pixel 3_193),,39904976,3e-19,0.332404,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Childhood maltreatment,,39979475,9e-09,0.022,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs6478241,Volume of right paralaminar nucleus,,40097784,3e-08,0.0467442,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Skeletal/body size
+rs1620977,Metabolic syndrome,,39349817,1e-20,0.0101737,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs4702,Schizophrenia,,39753749,6e-26,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs11672660,3-Hydroxybutyrate levels,,40307439,2e-08,0.02226,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs11672660,Height,,36224396,1e-08,0.0044,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Skeletal/body size
+rs6478241,Volume of left lateral nucleus,,40097784,5e-13,0.0412514,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Skeletal/body size
+rs6478241,Volume of left basal nucleus,,40097784,1e-08,0.0483286,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Skeletal/body size
+rs10758593,ICD10 O24.4: Diabetes mellitus arising in pregnancy,,40069456,8e-10,0.92,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs6478241,Volume of left lateral nucleus,,40097784,2e-12,0.0433,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Skeletal/body size
+rs6966540,Osteoarthritis (MTAG),,40262193,1e-09,0.013,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Immune/inflammatory
+rs10758593,Gestational diabetes mellitus,,40325049,1e-16,0.185,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs10758593,Oral glucose tolerance test-1h,,40325049,6e-23,0.073,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs1620977,Colorectal cancer x fruit intake interaction (3df),,38749303,3e-08,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs1064213,Whole body fat free mass (UKB data field 23101),,38538606,4e-11,0.00869284,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Anxiety disorder,,39294497,5e-10,0.012808577,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs6478241,Pain (pleiotropy),,37844115,4e-16,0.02,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs11599236,Pain (pleiotropy),,37844115,1e-12,0.017,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs11672660,Metabolic syndrome,,39349817,2e-12,0.0120621,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs1064213,Body mass index,,39134668,4e-12,0.0144348,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs10865954,Teratocarcinoma-derived growth factor 1 levels,,39528825,3e-16,0.2089,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs10758593,Fasting blood glucose,,39414775,5e-10,0.056,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs4702,Systolic blood pressure,,39548300,2e-12,0.372,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Cardiovascular
+rs10758593,"Glucose (fasting status unknown, maximum, inv-norm transformed)",,39024449,1e-16,0.02154,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs10758593,"Glucose (fasting status unknown, mean, inv-norm transformed)",,39024449,3.9999999999999996e-26,0.02834,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs11981973,Metabolic syndrome,,39349817,4e-08,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs11672660,Body mass index,,39375568,2e-53,0.0339,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs10947690,Insomnia,,35835914,1e-10,0.007,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs1064213,Body mass index,,37280435,2e-13,0.0141373,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs6478241,Hippocampal subfield right CA3 volume (head),,37337106,2e-15,0.0586339,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Skeletal/body size
+rs10947690,Smoking initiation,,36477530,3e-19,0.00862,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs728017,Smoking initiation,,36477530,4e-16,0.00653,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs4643373,Coronary artery disease,,36474045,4e-12,1.039,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Cardiovascular
+rs9527083,Insomnia,,35835914,3.9999999999999997e-56,0.015,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs4702,Insomnia,,35835914,3e-17,0.01,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Study phenotype
+rs2183271,Multiple long-term conditions,,41353206,6e-09,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs647905,Substance use disorder,,41057643,1e-13,7.433,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Neurobehavioral
+rs10947690,Cerebrospinal fluid protein MDGA1 levels,,42054495,1.9999999999999998e-25,0.236056,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4643373,Coronary artery disease (MTAG),,41022758,3e-12,6.9866138,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Cardiovascular
+rs4702,HRC protein levels,,39789286,3e-17,0.048004076,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs10758593,Glycemic traits (multi-trait analysis),,38627641,3e-38,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Height,,36224396,9e-57,0.0102,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Skeletal/body size
+rs908668,Red blood cell count,,40436827,7e-10,0.0099,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,Unsupervised deep imaging phenotypes (UDIP-FA),,42236496,1e-22,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs10758593,Gestational diabetes mellitus,,42109742,9e-18,,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs11672660,Acetone levels,,41044249,1e-13,0.02,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs1064213,Body mass index (UKB data field 21001),,39789286,6e-14,0.013684024,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs1064213,Whole body water mass (UKB data field 23102),,39789286,1e-14,0.008612734,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs6966540,Estimated bone mineral density,,42432248,3e-27,0.02,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Skeletal/body size
+rs11672660,Pyruvate levels,,41044249,5e-13,0.02,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,BMP10 protein levels,,39789286,1e-15,0.041273862,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs17045199,C4BPB protein levels,,39789286,9e-14,0.039596558,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs10758593,TG protein levels,,39789286,6e-15,0.043195527,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs10758593,"Hemoglobin A1c (HbA1c, maximum, inv-norm transformed)",,39024449,8e-12,0.02014,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs10758593,"Hemoglobin A1c (HbA1c, mean, inv-norm transformed)",,39024449,3e-11,0.01999,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs6888135,Height,,36224396,1e-07,0.0035,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Skeletal/body size
+rs4702,GDF2 protein levels,,39789286,7e-21,0.044156637,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs4702,RELT protein levels,,39789286,5e-13,0.03447879,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Other
+rs11126666,Height,,36224396,4.0000000000000004e-24,0.007,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Skeletal/body size
+rs1064213,Body mass index,,40436827,4e-18,0.0143,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic
+rs1064213,Weight,,40436827,1e-10,0.0085,,GWAS Catalog associations release 2026-08-03,Transparent fallback; not PhenoScanner,Adiposity/metabolic

@@ -1,0 +1,15 @@
+file	bytes	role
+figure_engine.py	58610	supporting artifact
+Figure_S5_analysis_data.csv	17130	supporting artifact
+Figure_S5_automatic_qc.tsv	432	supporting artifact
+Figure_S5_caption.md	566	supporting artifact
+Figure_S5_figure_contract.md	1630	supporting artifact
+Figure_S5_output_manifest.tsv	747	supporting artifact
+Figure_S5_single_snp_precision.pdf	67396	figure output
+Figure_S5_single_snp_precision.png	446056	figure output
+Figure_S5_single_snp_precision.svg	118158	figure output
+Figure_S5_single_snp_precision.tiff	930436	figure output
+Figure_S5_source_mapping.tsv	360	supporting artifact
+plot_Figure_S5.py	87	supporting artifact
+README.md	665	supporting artifact
+source_single_snp_all_directions.tsv	17165	supporting artifact

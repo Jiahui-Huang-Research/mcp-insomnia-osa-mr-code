@@ -1,5 +1,0 @@
-﻿exposure	outcome	pair	global_RSSobs	global_pvalue	outlier_count	status
-MCP_Johnston2019	Neale_insomnia_proxy	MCP -> Neale insomnia proxy	127.344933864831	5e-04	5	Complete
-Jansen_insomnia_liability	MCP_Johnston2019	Jansen insomnia liability -> MCP	135.185344341457	5e-04	2	Complete
-MCP_Johnston2019	FinnGen_R11_OSA	MCP -> FinnGen R11 OSA	20.7491891704081	0.2065	0	Complete
-FinnGen_R11_OSA	MCP_Johnston2019	FinnGen R11 OSA -> MCP	79.7945875122694	5e-04	4	Complete

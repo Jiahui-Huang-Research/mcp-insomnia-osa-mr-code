@@ -1,0 +1,15 @@
+file	bytes	role
+figure_engine.py	56899	supporting artifact
+Figure_S14_analysis_data.csv	1177	supporting artifact
+Figure_S14_automatic_qc.tsv	585	supporting artifact
+Figure_S14_caption.md	560	supporting artifact
+Figure_S14_eqtl_instrument_architecture.pdf	51385	figure output
+Figure_S14_eqtl_instrument_architecture.png	299277	figure output
+Figure_S14_eqtl_instrument_architecture.svg	37070	figure output
+Figure_S14_eqtl_instrument_architecture.tiff	817878	figure output
+Figure_S14_figure_contract.md	1708	supporting artifact
+Figure_S14_output_manifest.tsv	782	supporting artifact
+Figure_S14_source_mapping.tsv	288	supporting artifact
+plot_Figure_S14.py	88	supporting artifact
+README.md	656	supporting artifact
+source_eqtlgen_mapping_results.tsv	1165	supporting artifact

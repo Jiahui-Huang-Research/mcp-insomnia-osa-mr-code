@@ -1,6 +1,0 @@
-﻿cell_family	outcome	candidate_count	single_snp_count	min_fdr	status
-B cell	MCP_Johnston2019	3	3	0.04848647741426118	Exploratory lead-association screen
-B cell	Neale_insomnia_proxy	6	6	0.007210975777487583	Exploratory lead-association screen
-CD marker/mixed	Neale_insomnia_proxy	7	5	0.007210975777487583	Exploratory lead-association screen
-Monocyte/myeloid	Neale_insomnia_proxy	10	10	0.007210975777487583	Exploratory lead-association screen
-T cell	Neale_insomnia_proxy	9	9	0.030049315388709103	Exploratory lead-association screen

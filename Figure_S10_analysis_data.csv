@@ -1,9 +1,0 @@
-marker,tier,count,table,exposure_group,exposure,outcome,nsnp,method,beta,se,pvalue,Q,Q_pvalue,fdr_bh
-IL-6,Strict,0.0,instrument_count,,,,,,,,,,,
-TNF-alpha,Strict,0.0,instrument_count,,,,,,,,,,,
-CRP,Strict,27.0,instrument_count,,,,,,,,,,,
-IL-6,Exploratory,3.0,instrument_count,,,,,,,,,,,
-TNF-alpha,Exploratory,3.0,instrument_count,,,,,,,,,,,
-CRP,Exploratory,27.0,instrument_count,,,,,,,,,,,
-,,,crp_mr,Inflammation,CRP_Ligthart2018,MCP_Johnston2019,26.0,IVW,0.000763070803832,0.0109186833818062,0.9442838351758854,57.14507549281852,0.0002556045828402,0.9442838351758854
-,,,crp_mr,Inflammation,CRP_Ligthart2018,Neale_insomnia_proxy,26.0,IVW,0.0111463726987681,0.0073941003925198,0.131690637383401,55.325807441711554,0.0004459491024278,0.3950719121502032

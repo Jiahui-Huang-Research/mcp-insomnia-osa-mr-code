@@ -1,9 +1,0 @@
-Q,Q_df,Q_pvalue,exposure,outcome,nsnp,pair,table,method,beta,se,z,pvalue
-105.79077935621146,12.0,4.0546296215598585e-17,MCP_Johnston2019,Neale_insomnia_proxy,13,MCP -> Neale insomnia proxy,heterogeneity,,,,,
-128.16749659848986,43.0,2.115952943379189e-10,Jansen_insomnia_liability,MCP_Johnston2019,44,Jansen insomnia liability -> MCP,heterogeneity,,,,,
-17.62775509866047,12.0,0.1274694706687681,MCP_Johnston2019,FinnGen_R11_OSA,13,MCP -> FinnGen R11 OSA,heterogeneity,,,,,
-70.04976994470445,20.0,1.7876046831106845e-07,FinnGen_R11_OSA,MCP_Johnston2019,21,FinnGen R11 OSA -> MCP,heterogeneity,,,,,
-,,,MCP_Johnston2019,Neale_insomnia_proxy,13,MCP -> Neale insomnia proxy,egger_intercept,MR-Egger intercept,-0.0023729088725906,0.001412717834395,-1.6796764469295538,0.0930202847926963
-,,,Jansen_insomnia_liability,MCP_Johnston2019,44,Jansen insomnia liability -> MCP,egger_intercept,MR-Egger intercept,-0.0018403300375592,0.0033649769869606,-0.5469071689615053,0.5844425102681975
-,,,MCP_Johnston2019,FinnGen_R11_OSA,13,MCP -> FinnGen R11 OSA,egger_intercept,MR-Egger intercept,0.0004554598114556,0.0026042069514927,0.1748938621005359,0.8611630332769205
-,,,FinnGen_R11_OSA,MCP_Johnston2019,21,FinnGen R11 OSA -> MCP,egger_intercept,MR-Egger intercept,-0.0004060805174814,0.0012456843586122,-0.3259898983831084,0.7444319979575719

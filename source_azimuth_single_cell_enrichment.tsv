@@ -1,2 +1,0 @@
-﻿analysis	status	reason	impact
-Azimuth single-cell enrichment	Not executed	No versioned Seurat/Azimuth reference model or stable bulk endpoint was available.	No single-cell enrichment inference was made.

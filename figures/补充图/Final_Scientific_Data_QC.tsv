@@ -1,0 +1,23 @@
+figure	check	observed	expected	status
+Figure S1	analysis row count	9	9	PASS
+Figure S2	analysis row count	81	81	PASS
+Figure S3	analysis row count	3	3	PASS
+Figure S4	analysis row count	91	91	PASS
+Figure S5	analysis row count	91	91	PASS
+Figure S6	analysis row count	91	91	PASS
+Figure S7	analysis row count	16	16	PASS
+Figure S8	analysis row count	8	8	PASS
+Figure S9	analysis row count	2	2	PASS
+Figure S10	analysis row count	8	8	PASS
+Figure S11	analysis row count	367	367	PASS
+Figure S12	analysis row count	3	3	PASS
+Figure S13	analysis row count	20	20	PASS
+Figure S14	analysis row count	7	7	PASS
+Figure S15	analysis row count	334	334	PASS
+Figure S16	analysis row count	8	8	PASS
+Figure S17	analysis row count	11	11	PASS
+Figure S2	minimum F statistic > 10	verified	source-consistent	PASS
+Figure S9	MRlap restricted to two Neale-proxy directions	verified	source-consistent	PASS
+Figure S11	FDR<0.05 count equals 35	verified	source-consistent	PASS
+Figure S12	all PPH0-PPH4 values remain missing	verified	source-consistent	PASS
+Figure S17	formal-positive count remains zero	verified	source-consistent	PASS

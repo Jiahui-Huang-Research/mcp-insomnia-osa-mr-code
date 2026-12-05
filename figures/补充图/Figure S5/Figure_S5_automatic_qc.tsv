@@ -1,0 +1,9 @@
+check	status	detail
+title_centered_at_top	PASS	Figure S5. Single-SNP effect and precision landscape
+canvas_size	PASS	180 x 108 mm
+png_600dpi_dimensions	PASS	(4251, 2551)
+tiff_600dpi_dimensions	PASS	(4251, 2551)
+pdf_exists	PASS	67396
+source_mapping_present	PASS	1
+numeric_data_archived	PASS	91
+manual_visual_review	PASS	final-size rendered-page inspection completed; all labelled SNP markers are separated from adjacent text

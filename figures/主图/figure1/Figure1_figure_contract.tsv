@@ -1,0 +1,42 @@
+field	decision
+figure_id	Figure 1
+figure_family	High-density analytical editorial multipanel: effect bars, open evidence bubble lattice and intercept diagnostic
+primary_claim	MCP has the strongest positive genome-wide genetic correlation with OSA among the three prespecified comparisons.
+interpretive_constraint	Global LDSC describes genome-wide genetic sharing rather than causal direction; the elevated MCP-Neale intercept may reflect sample overlap and/or residual correlation.
+first_visual_target	Panel A's long deep-red MCP-OSA bar, point and 95% CI at r_g = 0.3824.
+secondary_visual_target	Panel B's proportionally scaled MCP-OSA evidence circles and Panel C's orange MCP-Neale intercept diagnostic.
+reading_order	Centered Figure 1 title -> Panel A primary result -> Panel B evidence-strength validation -> Panel C intercept validation; no footer band.
+panel_width_allocation	Usable width rebalanced to approximately 40% Panel A, 31% Panel B and 29% Panel C; separators at 0.405 and 0.700 normalized page coordinates; Panels A and C now share a 0.160-npc quantitative field width.
+panel_A_role	Primary conclusion: position, bar length, point and CI encode global r_g; exact r_g/CI/P values appear in aligned row annotations.
+panel_B_role	Validation: open-lattice position identifies the pair, bubble area encodes -log10(P), and bubble colour encodes signed r_g; no square cells are drawn.
+panel_C_role	Validation: zero-anchored bars and CIs encode cross-trait intercept diagnostics, a distinct statistical object from r_g and P.
+panel_C_spacing	Row labels are right-aligned 0.012 npc before the plotting field; the intercept axis is 0.160 npc wide, matching Panel A's quantitative field.
+shared_baseline	Panels A and C use the same claim-first trait-pair order and aligned row rhythm; all panel data occupy one common vertical analytical band.
+vertical_layout_fill	The 1.15-fold vertical transform is retained around the page midline; panel headings and the aligned metadata band are deliberately placed lower while plot rows and axes stay within the lower analytical band, preserving the 180 x 90 mm canvas and physical text/marker sizes.
+title_data_spacing	Panel headings and the aligned top metadata row are shifted down approximately 7 mm from the prior layout, preserving a measured gap below the centered overall title; quantitative rows, axes and legends remain balanced in the lower analytical band.
+top_metadata_alignment	Trait pair, r_g (95% CI; P below), area = -log10(P); colour = r_g, and estimate (SE) share one horizontal baseline at 0.720 normalized page coordinates.
+panel_title_alignment	Panel A, B and C headings share one horizontal baseline at 0.805 normalized page coordinates and sit below the centered overall title.
+separator_clearance	Panel separators end at 0.840 normalized page coordinates, leaving a visible clearance below the overall title rather than touching it.
+position_semantics	Position expresses r_g in Panel A, trait-pair identity in Panel B and intercept magnitude in Panel C.
+colour_semantics	Red-white-blue encodes signed r_g; deep-to-light blue-grey organizes nonflagged intercept rows; orange flags the elevated diagnostic; white/grey marks zero/background evidence.
+green_semantics	Green is reserved for an explicit pass threshold but is not used because no prespecified intercept pass rule was supplied.
+area_semantics	Bubble area is proportional to -log10(P); radius is therefore proportional to the square root of -log10(P).
+estimate_marker_semantics	Panels A and C share an exact 1.05-mm radius, 0.8-point dark outline and filled-disc construction; B uses a separate quantitative area scale.
+matrix_symmetry	Off-diagonal evidence bubbles are mirrored to preserve symmetric matrix grammar; mirrored cells are not independent comparisons.
+line_semantics	Thin dark axes, light-grey open lattice guides and moderate panel separators; no boxed matrix cells, shadow, three-dimensional effect or decorative border.
+font_semantics	Arial throughout; centred overall title and panel titles bold; all type reduced by 10% with a 4.2-point floor to preserve print legibility; no top metadata line or Panel A status tag.
+values_preserved	All quantitative panels use the checked LDSC estimates, standard errors, P values and cross-trait intercepts.
+figure_text	Only panel titles, axis/legend labels, trait-pair labels, exact estimates and diagnostic emphasis remain on the figure; the Panel A "primary result" tag and the entire scientific-boundary footer are omitted by direct user revision.
+caption_moves	Phenotype identity, global-LDSC noncausality, the elevated-intercept/MRlap caution, exact encoding formulas, mirror-cell explanation, green nonuse, abbreviations and audit note remain in the full caption.
+deletions	Overall title band, top rule, footer rule and three footer statements; Panel A "primary result" tag; Panel C "orange = elevated diagnostic" footer annotation; nine boxed matrix tiles; large heatmap tiles; sparse blank upper triangle; slide-like cards; network diagram; pie sectors; connected trajectories; decorative title stripe; invented threshold or composite score.
+target_size	180 x 90 mm; vertically filled analytical content with approximately 5-8% top and bottom optical margins.
+composition_minimal	One dense effect panel only - rejected because P-value evidence strength and intercept diagnostics would be relegated to the caption.
+composition_claim_emphasis	Large MCP-OSA callout plus two small rows - rejected because it would suppress the two smaller positive correlations.
+composition_closest_reference	Bar panel plus heatmap plus diagnostic - retained but restructured so each panel encodes a different statistical object.
+composition_selected	Three rebalanced horizontal panels with one primary result and two validation roles; Panel A is narrower overall while all three quantitative plotting fields are wider.
+user_visual_grammar	High-density analytical editorial syntax: horizontal multipanel, unified baseline, open intersection lattice, red-white-blue direction, blue-grey hierarchy, orange validation, green only for explicit pass and compact Arial typography.
+user_reference	最终全图.docx Figures 2 and 4 and Supplementary Figure 9: wide analytical rhythm, bar/matrix combination, direct values and evidence-first panel hierarchy.
+atlas_reference_1	Cell Systems 2021 COVID multi-omics Figure 2: dense heatmap with adjacent quantitative validation panels and compact legends.
+atlas_reference_2	Nature Medicine 2015 colorectal subtypes Figure 2: regular matrix grids, subordinate legends and high information density.
+atlas_reference_3	Nature Communications 2025 local-rg Figure 2: shared-scale discipline and explicit uncertainty for global genetic correlations.
+user_lattice_reference	Supplied Threshold-pass fractions image: open horizontal/vertical guide lines, circles at intersections and subordinate labels; its threshold data and green pass semantics were not transferred.

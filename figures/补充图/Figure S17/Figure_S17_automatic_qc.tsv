@@ -1,0 +1,10 @@
+check	status	detail
+title_centered_at_top	PASS	Figure S17. Analysis feasibility and negative-evidence register
+canvas_size	PASS	180 x 108 mm
+png_600dpi_dimensions	PASS	(4251, 2551)
+tiff_600dpi_dimensions	PASS	(4251, 2551)
+pdf_exists	PASS	61394
+source_mapping_present	PASS	5
+numeric_data_archived	PASS	11
+manual_visual_review	PASS	250-dpi PDF render inspected at final size; B subtitle is approximately 1 mm lower with no collision or clipping
+requested_subtitle_shift	PASS	B subtitle y-position changed from axes fraction 1.010 to 0.997; horizontal anchor, wording, font and size unchanged

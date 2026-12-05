@@ -1,2 +1,0 @@
-﻿analysis	status	reason	impact
-GTEx tissue enrichment	Not executed	No versioned GTEx tissue expression matrix or auditable enrichment endpoint was available.	No tissue-enrichment inference was made.

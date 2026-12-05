@@ -1,0 +1,11 @@
+check	status	detail
+title_centered_at_top	PASS	Figure S4. Leave-one-out influence profiles
+canvas_size	PASS	180 x 108 mm
+png_600dpi_dimensions	PASS	(4251, 2551)
+tiff_600dpi_dimensions	PASS	(4251, 2551)
+pdf_exists	PASS	50869
+source_mapping_present	PASS	2
+numeric_data_archived	PASS	91
+manual_visual_review	PASS	600 dpi rendered-page inspection: A/B/C/D omitted-SNP labels are offset from points and confidence intervals; no clipping or collisions
+influence_label_offsets	PASS	low-rank labels move down/right and high-rank labels move up/left in every panel
+requested_panels_A_B_D	PASS	annotated endpoint labels no longer overlap their markers in panels A, B or D
