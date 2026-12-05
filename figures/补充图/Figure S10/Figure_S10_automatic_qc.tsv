@@ -1,5 +1,6 @@
 check	status	detail
 title_optical_position	PASS	Title moved downward by 9.185 pt relative to the previous PDF
+specified_subtitles_removed	PASS	Both requested panel subtitles are absent from the visible figure and PDF text layer
 crp_label_separation	PASS	Top CRP label remains below-right of the blue point; bottom CRP label is centered 9 pt above the purple point; neither touches its interval line or marker
 zero_reference_line_clearance	PASS	The bottom beta/P/FDR annotation lies entirely to the right of x=0.00, with visible whitespace between its left edge and the zero reference line
 annotation_background_control	PASS	Both statistic labels use a narrow opaque white backing so light grid lines cannot pass through their characters
