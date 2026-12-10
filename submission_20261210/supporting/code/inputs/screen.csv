@@ -1,0 +1,3 @@
+tier,cytokine_instrument_threshold,inflammation_instrument_counts
+Strict,5e-08,"{""IL6_AholaOlli2017"": 0, ""TNFa_AholaOlli2017"": 0, ""CRP_Ligthart2018"": 27}"
+Exploratory,5e-06,"{""IL6_AholaOlli2017"": 3, ""TNFa_AholaOlli2017"": 3, ""CRP_Ligthart2018"": 27}"

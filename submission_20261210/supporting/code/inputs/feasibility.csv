@@ -1,0 +1,4 @@
+analysis_tier,candidate_instruments,status,required_but_missing
+Strict pre-specified,0,Not estimable,Eligible locus
+Exploratory relaxed,6,Not estimable,Compatible MAF (or phenotype variance) and dense regional common-variant summary statistics for both traits
+Drug-target eQTL,7,Not estimable,Dense locus-wide eQTL summary statistics and compatible outcome regional MAF

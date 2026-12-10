@@ -1,0 +1,76 @@
+Warning message:
+package ‘data.table’ was built under R version 4.4.3 
+jansen_to_mcp : global P <0.000193798449612403 ; n_outliers = 0 
+
+Radial IVW
+
+                  Estimate   Std.Error  t value     Pr(>|t|)
+Effect (Mod.2nd) 0.1302903 0.008241302 15.80943 2.739064e-34
+Iterative        0.1302904 0.008241297 15.80946 2.738564e-34
+Exact (FE)       0.1382701 0.005232378 26.42586 0.000000e+00
+Exact (RE)       0.1333052 0.009226087 14.44872 0.000000e+00
+
+
+Residual standard error: 1.584 on 157 degrees of freedom
+
+F-statistic: 249.94 on 1 and 157 DF, p-value: <2e-16
+Q-Statistic for heterogeneity: 394.0424 on 157 DF , p-value: 2.328336e-22
+
+ Outliers detected 
+Number of iterations = 3
+mcp_to_osa : global P 0.00078125 ; n_outliers = 0 
+
+Radial IVW
+
+                  Estimate  Std.Error  t value     Pr(>|t|)
+Effect (Mod.2nd) 0.7438749 0.13460595 5.526315 7.433224e-06
+Iterative        0.7438814 0.13460725 5.526310 7.433324e-06
+Exact (FE)       0.7893097 0.09236442 8.545603 3.689617e-09
+Exact (RE)       0.7635299 0.14054113 5.432786 9.542553e-06
+
+
+Residual standard error: 1.464 on 27 degrees of freedom
+
+F-statistic: 30.54 on 1 and 27 DF, p-value: 7.43e-06
+Q-Statistic for heterogeneity: 57.86034 on 27 DF , p-value: 0.0004995943
+
+ Outliers detected 
+Number of iterations = 3
+osa_to_mcp : global P <0.00040983606557377 ; n_outliers = 1 
+
+Radial IVW
+
+                   Estimate  Std.Error  t value     Pr(>|t|)
+Effect (Mod.2nd) 0.05295997 0.02165926 2.445142 0.0233817574
+Iterative        0.05296029 0.02165931 2.445152 0.0233812920
+Exact (FE)       0.05690237 0.01246133 4.566316 0.0001678435
+Exact (RE)       0.05413171 0.02325988 2.327257 0.0300338055
+
+
+Residual standard error: 1.741 on 21 degrees of freedom
+
+F-statistic: 5.98 on 1 and 21 DF, p-value: 0.0234
+Q-Statistic for heterogeneity: 63.65133 on 21 DF , p-value: 3.52345e-06
+
+ Outliers detected 
+Number of iterations = 3
+mcp_to_neale : global P <0.00034965034965035 ; n_outliers = 2 
+
+Radial IVW
+
+                   Estimate  Std.Error  t value     Pr(>|t|)
+Effect (Mod.2nd) 0.09779408 0.04620560 2.116499 4.026996e-02
+Iterative        0.09779408 0.04620560 2.116499 4.026996e-02
+Exact (FE)       0.11994376 0.01765279 6.794605 2.860792e-08
+Exact (RE)       0.10049054 0.04827457 2.081646 4.350706e-02
+
+
+Residual standard error: 2.63 on 42 degrees of freedom
+
+F-statistic: 4.48 on 1 and 42 DF, p-value: 0.0403
+Q-Statistic for heterogeneity: 290.6194 on 42 DF , p-value: 6.551318e-39
+
+ Outliers detected 
+Number of iterations = 2
+There were 16 warnings (use warnings() to see them)
+S7/S9 analysis done

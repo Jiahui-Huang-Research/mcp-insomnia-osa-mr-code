@@ -1,0 +1,14 @@
+analysis,data_available,executed,estimable,formal_positive,boundary
+疾病性状共定位（coloc.abf v3；coloc.susie 仅 13q14 区域）,1,1,1,0,coloc.abf v3 默认先验 p12=1e-5 下 8 个位点 PP.H4≥0.8；严格先验 p12=1e-6 下 0 个；对先验敏感，不作为稳健共定位证据。coloc.susie 为 13q14 区域分析（MCP–Neale 4 对 CS 0.84–0.98），不构成 3q12 的矛盾证据
+MRlap 样本重叠校正（MCP↔Neale 代理）,1,1,1,0,仅限 Neale 代理表型；Jansen 荟萃分析未应用
+严格 IL-6/TNF 孟德尔随机化,1,1,0,0,无全基因组显著工具位点
+探索性 IL-6/TNF 孟德尔随机化,1,1,0,0,仅 lead 位点水平筛查，无正式细胞因子 MR 表
+CRP 仅作暴露的孟德尔随机化,1,1,1,0,2 个估计，均未通过 FDR<0.05
+严格细胞因子共定位,0,0,0,0,无合格位点
+探索性细胞因子共定位,1,0,0,0,缺 MAF/方差与密集区域输入
+药物靶点 eQTL 共定位,1,0,0,0,缺全位点密集 eQTL 数据
+GTEx 组织富集,0,0,0,0,未执行：无版本化表达矩阵
+Azimuth 单细胞富集,0,0,0,0,未执行：无版本化参考模型
+Enrichr 通路富集,0,0,0,0,无可审计的富集结果
+Ensembl/VEP 变异注释,1,1,1,0,已完成：13q14 候选 193 条变异注释
+OpenTargets 注释,0,0,0,0,无返回的靶点-药物记录

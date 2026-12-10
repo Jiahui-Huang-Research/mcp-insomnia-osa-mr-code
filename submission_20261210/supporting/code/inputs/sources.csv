@@ -1,0 +1,10 @@
+source_id,sample_size,full_summary_available
+GCST008512,387649,True
+GCST007988,1331010,False
+GCST004446,8189,True
+GCST004426,3454,True
+GCST007614,204402,False
+UKB_Neale_field1200,360738,True
+FinnGen_R11_G6_SLEEPAPNO,451684,True
+MiBioGen,NA,False
+eQTLGen_cis,NA,False

@@ -1,0 +1,34 @@
+{
+  "main_native_rows_checked": 12,
+  "previous_five_methods_unchanged": true,
+  "supplementary_table_count": 45,
+  "S5_ConMix_numeric_values_match": true,
+  "S9_front_refits_numeric_values_match": true,
+  "qa_main_colours": {
+    "pdf_pages": 20,
+    "png_files": 20,
+    "changed_pages": [
+      4,
+      6,
+      18,
+      19,
+      20
+    ]
+  },
+  "qa_tables_final": {
+    "pdf_pages": 96,
+    "png_files": 96,
+    "changed_pages": [
+      21,
+      31,
+      32
+    ]
+  },
+  "qa_figures_v2": {
+    "pdf_pages": 17,
+    "png_files": 17,
+    "changed_pages": [
+      7
+    ]
+  }
+}

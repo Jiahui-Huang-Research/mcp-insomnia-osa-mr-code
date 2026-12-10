@@ -1,0 +1,11 @@
+gene,requested_category,status
+ARNTL,optional_circadian,Estimable
+CLOCK,optional_circadian,Estimable
+IL6,drug_target,Estimable
+IL6R,drug_target,Estimable
+PER1,optional_circadian,Not estimable
+PER2,optional_circadian,Not estimable
+PER3,optional_circadian,Estimable
+TNF,drug_target,Not estimable
+TNFRSF1A,drug_target,Estimable
+TNFRSF1B,drug_target,Estimable

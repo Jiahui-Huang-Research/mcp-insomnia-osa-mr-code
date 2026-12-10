@@ -1,0 +1,5 @@
+"direction","n_current","n_archive","all_ids_match","max_bx_diff","max_by_diff","max_sx_diff","max_sy_diff"
+"jansen_to_mcp",158,158,TRUE,0,0,0,0
+"mcp_to_osa",28,28,TRUE,0,0,0,0
+"osa_to_mcp",22,22,TRUE,0,0,0,0
+"mcp_to_neale",43,43,TRUE,0,0,0,0

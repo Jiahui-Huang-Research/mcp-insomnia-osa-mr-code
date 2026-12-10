@@ -1,0 +1,322 @@
+[
+  {
+    "location": "Table 3-2 jansen_to_mcp IVW unrounded ratio",
+    "old": " 15.8780",
+    "new": "15.7900"
+  },
+  {
+    "location": "Table 3-2 jansen_to_mcp contamination interval",
+    "old": " 0.1991",
+    "new": "0.1991\n(0.1691–0.2091)"
+  },
+  {
+    "location": "Table 3-2 jansen_to_mcp no native SE",
+    "old": " 0.0102",
+    "new": "—"
+  },
+  {
+    "location": "Table 3-2 jansen_to_mcp no Wald statistic",
+    "old": " 19.5196",
+    "new": "—"
+  },
+  {
+    "location": "Table 3-2 jansen_to_mcp contamination P",
+    "old": " P < 0.001",
+    "new": "P＜0.001"
+  },
+  {
+    "location": "Table 3-2 jansen_to_mcp PRESSO native t statistic",
+    "old": " 16.7179",
+    "new": "16.7966"
+  },
+  {
+    "location": "Table 3-2 jansen_to_mcp PRESSO native P",
+    "old": " P < 0.001",
+    "new": "P＜0.001"
+  },
+  {
+    "location": "Table 3-2 jansen_to_mcp Radial stage",
+    "old": " Radial MR (Radial IVW)",
+    "new": "Radial IVW (all instruments)"
+  },
+  {
+    "location": "Table 3-2 jansen_to_mcp Radial native ratio",
+    "old": " 15.8902",
+    "new": "15.8094"
+  },
+  {
+    "location": "Table 3-2 jansen_to_mcp Radial t P",
+    "old": " P < 0.001",
+    "new": "P＜0.001"
+  },
+  {
+    "location": "Table 3-2 mcp_to_neale IVW unrounded ratio",
+    "old": " 2.1169",
+    "new": "2.1166"
+  },
+  {
+    "location": "Table 3-2 mcp_to_neale contamination interval",
+    "old": " 0.0948",
+    "new": "0.0948\n(0.0548–0.1948)"
+  },
+  {
+    "location": "Table 3-2 mcp_to_neale no native SE",
+    "old": " 0.0357",
+    "new": "—"
+  },
+  {
+    "location": "Table 3-2 mcp_to_neale no Wald statistic",
+    "old": " 2.6555",
+    "new": "—"
+  },
+  {
+    "location": "Table 3-2 mcp_to_neale contamination P",
+    "old": " 0.001",
+    "new": "0.001"
+  },
+  {
+    "location": "Table 3-2 mcp_to_neale PRESSO native t statistic",
+    "old": " 3.8867",
+    "new": "3.8840"
+  },
+  {
+    "location": "Table 3-2 mcp_to_neale PRESSO native P",
+    "old": " P < 0.001",
+    "new": "P＜0.001"
+  },
+  {
+    "location": "Table 3-2 mcp_to_neale Radial stage",
+    "old": " Radial MR (Radial IVW)",
+    "new": "Radial IVW (all instruments)"
+  },
+  {
+    "location": "Table 3-2 mcp_to_neale Radial native ratio",
+    "old": " 2.1169",
+    "new": "2.1165"
+  },
+  {
+    "location": "Table 3-2 mcp_to_neale Radial t P",
+    "old": " 0.040",
+    "new": "0.040"
+  },
+  {
+    "location": "Table 3-2 mcp_to_osa IVW unrounded ratio",
+    "old": " 5.5272",
+    "new": "5.5276"
+  },
+  {
+    "location": "Table 3-2 mcp_to_osa contamination interval",
+    "old": " 0.9407",
+    "new": "0.9407\n(0.5007–1.3107)"
+  },
+  {
+    "location": "Table 3-2 mcp_to_osa no native SE",
+    "old": " 0.2066",
+    "new": "—"
+  },
+  {
+    "location": "Table 3-2 mcp_to_osa no Wald statistic",
+    "old": " 4.5532",
+    "new": "—"
+  },
+  {
+    "location": "Table 3-2 mcp_to_osa contamination P",
+    "old": " P < 0.001",
+    "new": "P＜0.001"
+  },
+  {
+    "location": "Table 3-2 mcp_to_osa PRESSO native t statistic",
+    "old": " 7.4508",
+    "new": "7.4493"
+  },
+  {
+    "location": "Table 3-2 mcp_to_osa PRESSO native P",
+    "old": " P < 0.001",
+    "new": "P＜0.001"
+  },
+  {
+    "location": "Table 3-2 mcp_to_osa Radial stage",
+    "old": " Radial MR (Radial IVW)",
+    "new": "Radial IVW (all instruments)"
+  },
+  {
+    "location": "Table 3-2 mcp_to_osa Radial native ratio",
+    "old": " 5.5267",
+    "new": "5.5263"
+  },
+  {
+    "location": "Table 3-2 mcp_to_osa Radial t P",
+    "old": " P < 0.001",
+    "new": "P＜0.001"
+  },
+  {
+    "location": "Table 3-2 osa_to_mcp IVW unrounded ratio",
+    "old": " 2.4491",
+    "new": "2.4425"
+  },
+  {
+    "location": "Table 3-2 osa_to_mcp contamination interval",
+    "old": " 0.0915",
+    "new": "0.0915\n(0.0615–0.1315)"
+  },
+  {
+    "location": "Table 3-2 osa_to_mcp no native SE",
+    "old": " 0.0179",
+    "new": "—"
+  },
+  {
+    "location": "Table 3-2 osa_to_mcp no Wald statistic",
+    "old": " 5.1117",
+    "new": "—"
+  },
+  {
+    "location": "Table 3-2 osa_to_mcp contamination P",
+    "old": " 0.014",
+    "new": "0.014"
+  },
+  {
+    "location": "Table 3-2 osa_to_mcp PRESSO native t statistic",
+    "old": " 2.9215",
+    "new": "2.9224"
+  },
+  {
+    "location": "Table 3-2 osa_to_mcp PRESSO native P",
+    "old": " 0.009",
+    "new": "0.009"
+  },
+  {
+    "location": "Table 3-2 osa_to_mcp Radial stage",
+    "old": " Radial MR (Radial IVW)",
+    "new": "Radial IVW (all instruments)"
+  },
+  {
+    "location": "Table 3-2 osa_to_mcp Radial native ratio",
+    "old": " 2.4424",
+    "new": "2.4451"
+  },
+  {
+    "location": "Table 3-2 osa_to_mcp Radial t P",
+    "old": " 0.023",
+    "new": "0.023"
+  },
+  {
+    "location": "Main sensitivity methods",
+    "old": "MR-Egger,¹⁸ weighted median,¹⁹ weighted mode,²⁰ MR-RAPS,²¹ and the contamination mixture method²² were used to assess sensitivity to the estimation method. MR-Egger first oriented all variants to positive exposure effects and used inverse outcome-variance weighted regression; standard errors allowed overdispersion but not underdispersion, and slope and intercept P values used t distributions with n - 2 degrees of freedom. Weighted median and weighted mode used the TwoSampleMR 0.7.9 implementations with delta-method ratio variances, 1,000 bootstrap replicates and seed 20261112 reset for each method and direction. Weighted-median P values and confidence intervals used normal approximations; weighted-mode P values used t distributions with n - 1 degrees of freedom, with normal-approximation confidence intervals as returned by the package. MR-RAPS used mr.raps 0.4.3 source code with overdispersion, Huber loss, shrinkage disabled and sandwich standard errors. Between-variant heterogeneity was evaluated using Cochran’s Q test, and directional horizontal pleiotropy was assessed using the MR-Egger intercept.¹⁸ Leave-one-out analyses, in which one instrumental variant was removed at a time, were used to determine whether any single variant drove the primary estimate. The MR-PRESSO global test²³ was used to assess horizontal pleiotropy; estimates were recalculated after outlier removal and a distortion test was performed. Radial IVW implemented in RadialMR²⁴ was used iteratively to identify outliers. Steiger directionality tests compared the variance in the exposure and outcome explained by the genetic instruments to assess whether the observed direction was consistent with the prespecified causal direction. Based on trait names in the GWAS Catalog, variants were classified as associated with BMI or with waist-to-hip ratio/body fat. Estimates were recalculated using the same multiplicative random-effects IVW method after separately excluding each group and their union. These stratified exclusions were based on the original instrument sets and were retained as evidence of consistency across instrument sets. Because both the MCP and Neale insomnia questionnaire data were derived from UK Biobank, MRlap²⁵ was additionally used in both directions to estimate overlap-corrected effects. Potential sample overlap was addressed using the cross-trait LDSC intercept, and results were reported on a standardized scale. This analysis also used the original instrument sets (Table 4 and Supplementary Tables S6–S12).",
+    "new": "MR-Egger,¹⁸ weighted median,¹⁹ weighted mode,²⁰ MR-RAPS,²¹ and the contamination mixture method²² were used to assess sensitivity to the estimation method. MR-Egger first oriented all variants to positive exposure effects and used inverse outcome-variance weighted regression; standard errors allowed overdispersion but not underdispersion, and slope and intercept P values used t distributions with n - 2 degrees of freedom. Weighted median and weighted mode used the TwoSampleMR 0.7.9 implementations with delta-method ratio variances, 1,000 bootstrap replicates and seed 20261112 reset for each method and direction. Weighted-median P values and confidence intervals used normal approximations; weighted-mode P values used t distributions with n - 1 degrees of freedom, with normal-approximation confidence intervals as returned by the package. MR-RAPS used mr.raps 0.4.3 source code with overdispersion, Huber loss, shrinkage disabled and sandwich standard errors. Between-variant heterogeneity was evaluated using Cochran’s Q test, and directional horizontal pleiotropy was assessed using the MR-Egger intercept.¹⁸ Leave-one-out analyses, in which one instrumental variant was removed at a time, were used to determine whether any single variant drove the primary estimate. The MR-PRESSO global test²³ was used to assess horizontal pleiotropy; estimates were recalculated after outlier removal and a distortion test was performed. Radial IVW implemented in RadialMR²⁴ used modified second-order weights to identify variants with individual Q-test P < 0.05 in a single screen. Standard multiplicative random-effects IVW was then refitted after separately excluding MR-PRESSO outliers, radial outliers, and their union. These exclusion estimates used normal Wald inference; MR-PRESSO native regressions used t tests with n - 1 degrees of freedom. MR-PRESSO Monte Carlo global-test and distortion-test results were retained from the archived native objects, using seed 42 and 5,160, 2,860, 2,560 and 2,440 simulations for Jansen to MCP, MCP to Neale, MCP to OSA and OSA to MCP, respectively. A reported P < 1/NbDistribution denotes an upper bound, not an exact P value. Steiger directionality tests compared the variance in the exposure and outcome explained by the genetic instruments to assess whether the observed direction was consistent with the prespecified causal direction. Based on trait names in the GWAS Catalog, variants were classified as associated with BMI or with waist-to-hip ratio/body fat. Estimates were recalculated using the same multiplicative random-effects IVW method after separately excluding each group and their union. These stratified exclusions were based on the original instrument sets and were retained as evidence of consistency across instrument sets. Because both the MCP and Neale insomnia questionnaire data were derived from UK Biobank, MRlap²⁵ was additionally used in both directions to estimate overlap-corrected effects. Potential sample overlap was addressed using the cross-trait LDSC intercept, and results were reported on a standardized scale. This analysis also used the original instrument sets (Table 4 and Supplementary Tables S6–S12)."
+  },
+  {
+    "location": "Main contamination methods",
+    "old": "MR-Egger,¹⁸ weighted median,¹⁹ weighted mode,²⁰ MR-RAPS,²¹ and the contamination mixture method²² were used to assess sensitivity to the estimation method. MR-Egger first oriented all variants to positive exposure effects and used inverse outcome-variance weighted regression; standard errors allowed overdispersion but not underdispersion, and slope and intercept P values used t distributions with n - 2 degrees of freedom. Weighted median and weighted mode used the TwoSampleMR 0.7.9 implementations with delta-method ratio variances, 1,000 bootstrap replicates and seed 20261112 reset for each method and direction. Weighted-median P values and confidence intervals used normal approximations; weighted-mode P values used t distributions with n - 1 degrees of freedom, with normal-approximation confidence intervals as returned by the package. MR-RAPS used mr.raps 0.4.3 source code with overdispersion, Huber loss, shrinkage disabled and sandwich standard errors. Between-variant heterogeneity was evaluated using Cochran’s Q test, and directional horizontal pleiotropy was assessed using the MR-Egger intercept.¹⁸ Leave-one-out analyses, in which one instrumental variant was removed at a time, were used to determine whether any single variant drove the primary estimate. The MR-PRESSO global test²³ was used to assess horizontal pleiotropy; estimates were recalculated after outlier removal and a distortion test was performed. Radial IVW implemented in RadialMR²⁴ used modified second-order weights to identify variants with individual Q-test P < 0.05 in a single screen. Standard multiplicative random-effects IVW was then refitted after separately excluding MR-PRESSO outliers, radial outliers, and their union. These exclusion estimates used normal Wald inference; MR-PRESSO native regressions used t tests with n - 1 degrees of freedom. MR-PRESSO Monte Carlo global-test and distortion-test results were retained from the archived native objects, using seed 42 and 5,160, 2,860, 2,560 and 2,440 simulations for Jansen to MCP, MCP to Neale, MCP to OSA and OSA to MCP, respectively. A reported P < 1/NbDistribution denotes an upper bound, not an exact P value. Steiger directionality tests compared the variance in the exposure and outcome explained by the genetic instruments to assess whether the observed direction was consistent with the prespecified causal direction. Based on trait names in the GWAS Catalog, variants were classified as associated with BMI or with waist-to-hip ratio/body fat. Estimates were recalculated using the same multiplicative random-effects IVW method after separately excluding each group and their union. These stratified exclusions were based on the original instrument sets and were retained as evidence of consistency across instrument sets. Because both the MCP and Neale insomnia questionnaire data were derived from UK Biobank, MRlap²⁵ was additionally used in both directions to estimate overlap-corrected effects. Potential sample overlap was addressed using the cross-trait LDSC intercept, and results were reported on a standardized scale. This analysis also used the original instrument sets (Table 4 and Supplementary Tables S6–S12).",
+    "new": "MR-Egger,¹⁸ weighted median,¹⁹ weighted mode,²⁰ MR-RAPS,²¹ and the contamination mixture method²² were used to assess sensitivity to the estimation method. The contamination mixture model used its default psi rule and likelihood grid (step 0.01); native profile-likelihood intervals and likelihood-ratio P values were retained. MR-Egger first oriented all variants to positive exposure effects and used inverse outcome-variance weighted regression; standard errors allowed overdispersion but not underdispersion, and slope and intercept P values used t distributions with n - 2 degrees of freedom. Weighted median and weighted mode used the TwoSampleMR 0.7.9 implementations with delta-method ratio variances, 1,000 bootstrap replicates and seed 20261112 reset for each method and direction. Weighted-median P values and confidence intervals used normal approximations; weighted-mode P values used t distributions with n - 1 degrees of freedom, with normal-approximation confidence intervals as returned by the package. MR-RAPS used mr.raps 0.4.3 source code with overdispersion, Huber loss, shrinkage disabled and sandwich standard errors. Between-variant heterogeneity was evaluated using Cochran’s Q test, and directional horizontal pleiotropy was assessed using the MR-Egger intercept.¹⁸ Leave-one-out analyses, in which one instrumental variant was removed at a time, were used to determine whether any single variant drove the primary estimate. The MR-PRESSO global test²³ was used to assess horizontal pleiotropy; estimates were recalculated after outlier removal and a distortion test was performed. Radial IVW implemented in RadialMR²⁴ used modified second-order weights to identify variants with individual Q-test P < 0.05 in a single screen. Standard multiplicative random-effects IVW was then refitted after separately excluding MR-PRESSO outliers, radial outliers, and their union. These exclusion estimates used normal Wald inference; MR-PRESSO native regressions used t tests with n - 1 degrees of freedom. MR-PRESSO Monte Carlo global-test and distortion-test results were retained from the archived native objects, using seed 42 and 5,160, 2,860, 2,560 and 2,440 simulations for Jansen to MCP, MCP to Neale, MCP to OSA and OSA to MCP, respectively. A reported P < 1/NbDistribution denotes an upper bound, not an exact P value. Steiger directionality tests compared the variance in the exposure and outcome explained by the genetic instruments to assess whether the observed direction was consistent with the prespecified causal direction. Based on trait names in the GWAS Catalog, variants were classified as associated with BMI or with waist-to-hip ratio/body fat. Estimates were recalculated using the same multiplicative random-effects IVW method after separately excluding each group and their union. These stratified exclusions were based on the original instrument sets and were retained as evidence of consistency across instrument sets. Because both the MCP and Neale insomnia questionnaire data were derived from UK Biobank, MRlap²⁵ was additionally used in both directions to estimate overlap-corrected effects. Potential sample overlap was addressed using the cross-trait LDSC intercept, and results were reported on a standardized scale. This analysis also used the original instrument sets (Table 4 and Supplementary Tables S6–S12)."
+  },
+  {
+    "location": "Main software versions",
+    "old": "Analytical software: Genetic correlations were estimated using LDSC 2.0.1; LD clumping was performed using PLINK 1.90b7; the primary and sensitivity MR analyses were conducted in R using TwoSampleMR 0.7.9, MendelianRandomization, MRPRESSO, RadialMR, mr.raps 0.4.3, and MRlap; the sensitivity estimates reconciled here were reproduced in R 4.6.1, with native outputs and execution details archived; regional colocalization was performed using the R package coloc 5.2.3; and figures were generated using R/ggplot2. OpenAI Codex was used for language editing and document formatting and to assist with writing and running the regional colocalization, statistical verification and figure-generation scripts; it was not used to generate source data.",
+    "new": "Analytical software: Genetic correlations were estimated using LDSC 2.0.1; LD clumping was performed using PLINK 1.90b7; the primary and sensitivity MR analyses were conducted in R using TwoSampleMR 0.7.9, MendelianRandomization 0.10.0, MRPRESSO 1.0, RadialMR 1.2.4 with t-based inference independently verified against the unmodified RadialMR 1.2.5 function source, mr.raps 0.4.3, and MRlap; the sensitivity estimates reconciled here were reproduced in R 4.6.1, with native outputs and execution details archived; regional colocalization was performed using the R package coloc 5.2.3; and figures were generated using R/ggplot2. OpenAI Codex was used for language editing and document formatting and to assist with writing and running the regional colocalization, statistical verification and figure-generation scripts; it was not used to generate source data."
+  },
+  {
+    "location": "Table 3-2 test definitions",
+    "old": "Note: n denotes the number of instrumental SNPs; IVW used a multiplicative random-effects model. MR-Egger slopes and intercepts were verified after orienting exposure effects to be positive. Weighted median and weighted mode were reproduced using TwoSampleMR 0.7.9 (1,000 bootstrap replicates; seed 20261112 for each method and direction); MR-RAPS was reproduced from the unmodified mr.raps 0.4.3 source. The Estimate/SE column reports a ratio; MR-Egger P values use t tests with n - 2 degrees of freedom and weighted-mode P values use t tests with n - 1 degrees of freedom. Weighted-median and MR-RAPS P values use normal approximations. β is reported on the effect scale of the corresponding GWAS; for MCP → OSA, β is the log odds ratio for OSA. For Cochran’s Q rows, the SE/df column reports degrees of freedom. Full results are provided in Supplementary Tables S5–S6, and outlier-removal results are provided in Supplementary Table S9. For the contamination mixture method, the SE was back-calculated from the likelihood interval assuming a symmetric normal approximation, and z is a nominal statistic (estimate/SE). The P value is obtained from the model’s likelihood ratio test (χ², df = 1, with dispersion correction) and therefore does not have the standard normal correspondence with the nominal z statistic. For the weighted-median estimator, both the two-sided P value and 95% confidence interval use the same bootstrap standard error: P = 2Φ(-|β/SE|) and CI = β ± 1.96×SE (1.959964 used in calculation). For OSA → MCP, β = 0.043552 and SE = 0.019836, giving P = 0.028 and a 95% CI of 0.004674–0.082430 (0.005–0.082 when rounded to three decimals). The standard error was obtained from 1,000 parametric bootstrap replicates in TwoSampleMR 0.7.9, with seed 20261112.",
+    "new": "Note: n denotes the number of instrumental SNPs; IVW used a multiplicative random-effects model. MR-Egger slopes and intercepts were verified after orienting exposure effects to be positive. Weighted median and weighted mode were reproduced using TwoSampleMR 0.7.9 (1,000 bootstrap replicates; seed 20261112 for each method and direction); MR-RAPS was reproduced from the unmodified mr.raps 0.4.3 source. The Estimate/SE column reports a ratio; MR-Egger P values use t tests with n - 2 degrees of freedom and weighted-mode P values use t tests with n - 1 degrees of freedom. Weighted-median and MR-RAPS P values use normal approximations. β is reported on the effect scale of the corresponding GWAS; for MCP → OSA, β is the log odds ratio for OSA. For Cochran’s Q rows, the SE/df column reports degrees of freedom. Full results are provided in Supplementary Tables S5–S6, and outlier-removal results are provided in Supplementary Table S9. For contamination mixture rows, the estimate is followed by the native 95% profile-likelihood interval in parentheses. The model does not return a native SE or Wald statistic; these cells are shown as a dash. Its P value is the model likelihood-ratio test for beta = 0 (chi-square, 1 degree of freedom, with the package dispersion adjustment). Radial IVW rows use all instruments before exclusions and t(n - 1) inference, reproduced from the corrected RadialMR 1.2.5 function source; their flagged outliers and separate post-exclusion IVW refits are reported in S9. MR-PRESSO native P values use t tests; the standard IVW refits after the same exclusions use normal Wald tests, so the two P values must not be interchanged. For the weighted-median estimator, both the two-sided P value and 95% confidence interval use the same bootstrap standard error: P = 2Φ(-|β/SE|) and CI = β ± 1.96×SE (1.959964 used in calculation). For OSA → MCP, β = 0.043552 and SE = 0.019836, giving P = 0.028 and a 95% CI of 0.004674–0.082430 (0.005–0.082 when rounded to three decimals). The standard error was obtained from 1,000 parametric bootstrap replicates in TwoSampleMR 0.7.9, with seed 20261112."
+  },
+  {
+    "location": "Table 3-2 ratio precision",
+    "old": "Note: n denotes the number of instrumental SNPs; IVW used a multiplicative random-effects model. MR-Egger slopes and intercepts were verified after orienting exposure effects to be positive. Weighted median and weighted mode were reproduced using TwoSampleMR 0.7.9 (1,000 bootstrap replicates; seed 20261112 for each method and direction); MR-RAPS was reproduced from the unmodified mr.raps 0.4.3 source. The Estimate/SE column reports a ratio; MR-Egger P values use t tests with n - 2 degrees of freedom and weighted-mode P values use t tests with n - 1 degrees of freedom. Weighted-median and MR-RAPS P values use normal approximations. β is reported on the effect scale of the corresponding GWAS; for MCP → OSA, β is the log odds ratio for OSA. For Cochran’s Q rows, the SE/df column reports degrees of freedom. Full results are provided in Supplementary Tables S5–S6, and outlier-removal results are provided in Supplementary Table S9. For contamination mixture rows, the estimate is followed by the native 95% profile-likelihood interval in parentheses. The model does not return a native SE or Wald statistic; these cells are shown as a dash. Its P value is the model likelihood-ratio test for beta = 0 (chi-square, 1 degree of freedom, with the package dispersion adjustment). Radial IVW rows use all instruments before exclusions and t(n - 1) inference, reproduced from the corrected RadialMR 1.2.5 function source; their flagged outliers and separate post-exclusion IVW refits are reported in S9. MR-PRESSO native P values use t tests; the standard IVW refits after the same exclusions use normal Wald tests, so the two P values must not be interchanged. For the weighted-median estimator, both the two-sided P value and 95% confidence interval use the same bootstrap standard error: P = 2Φ(-|β/SE|) and CI = β ± 1.96×SE (1.959964 used in calculation). For OSA → MCP, β = 0.043552 and SE = 0.019836, giving P = 0.028 and a 95% CI of 0.004674–0.082430 (0.005–0.082 when rounded to three decimals). The standard error was obtained from 1,000 parametric bootstrap replicates in TwoSampleMR 0.7.9, with seed 20261112.",
+    "new": "Note: n denotes the number of instrumental SNPs; IVW used a multiplicative random-effects model. MR-Egger slopes and intercepts were verified after orienting exposure effects to be positive. Weighted median and weighted mode were reproduced using TwoSampleMR 0.7.9 (1,000 bootstrap replicates; seed 20261112 for each method and direction); MR-RAPS was reproduced from the unmodified mr.raps 0.4.3 source. The Estimate/SE column reports a ratio; MR-Egger P values use t tests with n - 2 degrees of freedom and weighted-mode P values use t tests with n - 1 degrees of freedom. Weighted-median and MR-RAPS P values use normal approximations. β is reported on the effect scale of the corresponding GWAS; for MCP → OSA, β is the log odds ratio for OSA. For Cochran’s Q rows, the SE/df column reports degrees of freedom. Full results are provided in Supplementary Tables S5–S6, and outlier-removal results are provided in Supplementary Table S9. For contamination mixture rows, the estimate is followed by the native 95% profile-likelihood interval in parentheses. The model does not return a native SE or Wald statistic; these cells are shown as a dash. Its P value is the model likelihood-ratio test for beta = 0 (chi-square, 1 degree of freedom, with the package dispersion adjustment). Radial IVW rows use all instruments before exclusions and t(n - 1) inference, reproduced from the corrected RadialMR 1.2.5 function source; their flagged outliers and separate post-exclusion IVW refits are reported in S9. MR-PRESSO native P values use t tests; the standard IVW refits after the same exclusions use normal Wald tests, so the two P values must not be interchanged. For the weighted-median estimator, both the two-sided P value and 95% confidence interval use the same bootstrap standard error: P = 2Φ(-|β/SE|) and CI = β ± 1.96×SE (1.959964 used in calculation). For OSA → MCP, β = 0.043552 and SE = 0.019836, giving P = 0.028 and a 95% CI of 0.004674–0.082430 (0.005–0.082 when rounded to three decimals). The standard error was obtained from 1,000 parametric bootstrap replicates in TwoSampleMR 0.7.9, with seed 20261112. Estimate/SE ratios were calculated using unrounded estimates and standard errors; displayed values are rounded."
+  },
+  {
+    "location": "MCP to OSA native PRESSO interval",
+    "old": "Based on 28 MCP instrumental variants, the OR for OSA in FinnGen Release 11 was 2.10 per one-unit genetically predicted increase in MCP on the original phenotype scale (95% CI 1.62–2.73, P < 0.001). After MR-PRESSO removed one outlier variant, the direction of association was unchanged (OR 2.28, 95% CI 1.84–2.83; distortion test P = 0.471; Figures 2–3, Table 3-1, and Supplementary Table S9). All six methods yielded positive point estimates on the log-odds scale (0.66–0.94, corresponding to ORs of 1.94–2.56). However, MR-Egger was imprecise (β = 0.746, 95% CI −0.517 to 2.009, P = 0.235). MR-RAPS, which addresses weak-instrument bias and balanced pleiotropy under its model assumptions, yielded β = 0.793 (OR 2.21; Table 3-2).",
+    "new": "Based on 28 MCP instrumental variants, the OR for OSA in FinnGen Release 11 was 2.10 per one-unit genetically predicted increase in MCP on the original phenotype scale (95% CI 1.62–2.73, P < 0.001). After MR-PRESSO removed one outlier variant, the direction of association was unchanged (OR 2.28, 95% CI 1.82–2.86; distortion test P = 0.471; Figures 2–3, Table 3-1, and Supplementary Table S9). All six methods yielded positive point estimates on the log-odds scale (0.66–0.94, corresponding to ORs of 1.94–2.56). However, MR-Egger was imprecise (β = 0.746, 95% CI −0.517 to 2.009, P = 0.235). MR-RAPS, which addresses weak-instrument bias and balanced pleiotropy under its model assumptions, yielded β = 0.793 (OR 2.21; Table 3-2)."
+  },
+  {
+    "location": "S9 jansen_to_mcp original normal interval",
+    "old": "0.1140～0.1463",
+    "new": "0.1140–0.1463"
+  },
+  {
+    "location": "S9 jansen_to_mcp PRESSO-only normal interval",
+    "old": "0.1151～0.1456",
+    "new": "0.1151–0.1456"
+  },
+  {
+    "location": "S9 jansen_to_mcp Radial-only normal interval",
+    "old": "0.1130～0.1364",
+    "new": "0.1130–0.1364"
+  },
+  {
+    "location": "S9 jansen_to_mcp combined normal interval",
+    "old": "0.1130～0.1364",
+    "new": "0.1130–0.1364"
+  },
+  {
+    "location": "S9 mcp_to_osa original normal interval",
+    "old": "0.4791～1.0055",
+    "new": "0.4791–1.0054"
+  },
+  {
+    "location": "S9 mcp_to_osa PRESSO-only normal interval",
+    "old": "0.6078～1.0418",
+    "new": "0.6078–1.0418"
+  },
+  {
+    "location": "S9 mcp_to_osa Radial-only normal interval",
+    "old": "0.5447～0.9385",
+    "new": "0.5447–0.9385"
+  },
+  {
+    "location": "S9 mcp_to_osa combined normal interval",
+    "old": "0.5447～0.9385",
+    "new": "0.5447–0.9385"
+  },
+  {
+    "location": "S9 osa_to_mcp original normal interval",
+    "old": "0.0104～0.0953",
+    "new": "0.0104–0.0953"
+  },
+  {
+    "location": "S9 osa_to_mcp PRESSO-only normal interval",
+    "old": "0.0184～0.0932",
+    "new": "0.0184–0.0932"
+  },
+  {
+    "location": "S9 osa_to_mcp Radial-only normal interval",
+    "old": "0.0291～0.0937",
+    "new": "0.0291–0.0937"
+  },
+  {
+    "location": "S9 osa_to_mcp combined normal interval",
+    "old": "0.0291～0.0937",
+    "new": "0.0291–0.0937"
+  },
+  {
+    "location": "S9 mcp_to_neale original normal interval",
+    "old": "0.0072～0.1884",
+    "new": "0.0072–0.1884"
+  },
+  {
+    "location": "S9 mcp_to_neale PRESSO-only normal interval",
+    "old": "0.0577～0.1754",
+    "new": "0.0577–0.1754"
+  },
+  {
+    "location": "S9 mcp_to_neale Radial-only normal interval",
+    "old": "0.0424～0.1320",
+    "new": "0.0424–0.1320"
+  },
+  {
+    "location": "S9 mcp_to_neale combined normal interval",
+    "old": "0.0424～0.1320",
+    "new": "0.0424–0.1320"
+  },
+  {
+    "location": "S9 method and stage note",
+    "old": "Note: Section 1 compares IVW estimates before and after exclusion of MR-PRESSO outliers, radial MR outliers or the union of both sets. Section 2 reports the MR-PRESSO global test, outlier count and distortion test. Section 3 reports radial MR results. Counts of excluded and retained instruments, effect estimates, intervals and rsIDs allow each estimate to be checked. A reported global-test result of P<1/NbDistribution gives an upper bound on P rather than an exact P value.",
+    "new": "Note: Section 1 compares IVW estimates before and after exclusion of MR-PRESSO outliers, radial MR outliers or the union of both sets. Section 2 reports the MR-PRESSO global test, outlier count and distortion test. Section 3 reports radial MR results. Counts of excluded and retained instruments, effect estimates, intervals and rsIDs allow each estimate to be checked. A reported global-test result of P<1/NbDistribution gives an upper bound on P rather than an exact P value. Section 1 uses normal Wald P values and 95% intervals for standard IVW refits. Section 3 reports radial fits using all instruments before removal; P values use t(n - 1) inference, independently reproduced with the corrected RadialMR 1.2.5 function source. The radial threshold was the unadjusted per-variant Q-test P < 0.05 and was not changed during verification. The native MR-PRESSO regression estimates below use t-based P values and intervals; their P values differ from normal-Wald IVW refits even when estimates and SE agree."
+  },
+  {
+    "location": "S7 caption",
+    "old": "Note: (A) Heatmap showing the number of outliers identified by MR-PRESSO, radial MR and the union of the two outlier sets in each of the four MR directions. (B) IVW estimates before and after each exclusion scheme. Point size indicates the number of retained instruments, and labels identify the directions and methods. Supplementary Table S9 lists the SNPs and revised estimates. A global-test result of P<1/NbDistribution from MR-PRESSO gives an upper bound on P rather than an exact P value.",
+    "new": "Note: (A) Jansen insomnia liability to MCP; (B) MCP to Neale insomnia proxy; (C) MCP to OSA; (D) OSA to MCP. Points and horizontal lines show standard multiplicative random-effects IVW estimates and 95% normal Wald confidence intervals before exclusions and after removing MR-PRESSO-flagged variants, radial-Q-flagged variants, or their union. Labels give retained SNP counts. All panels use zero as the null; axes differ because outcome scales differ. Only the OSA outcome uses log odds; Neale insomnia uses questionnaire-score beta. The radial screen used unadjusted per-variant Q-test P < 0.05. These are standard IVW refits, not native MR-PRESSO t tests. Full outlier lists, native tests and refits are in Supplementary Table S9."
+  }
+]

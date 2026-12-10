@@ -1,0 +1,1 @@
+Run rebuild_s8.py with Python, reportlab, pypdfium2, Pillow and python-docx. The script reads the adjacent s12_stratified_removal.csv and writes a vector PDF plus PNG/TIFF previews. If an optional Supplementary_Figures_S1-S17_input.docx is placed beside it, the S8 image and caption are also updated in a separate Word output. No statistical values are changed.

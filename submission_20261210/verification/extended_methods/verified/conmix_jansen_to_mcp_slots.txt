@@ -1,0 +1,16 @@
+Formal class 'MRConMix' [package "MendelianRandomization"] with 15 slots
+  ..@ Exposure : chr "exposure"
+  ..@ Outcome  : chr "outcome"
+  ..@ Psi      : num 0.15
+  ..@ Estimate : num 0.199
+  ..@ CIRange  : num [1:5] 0.169 0.179 0.189 0.199 0.209
+  ..@ CILower  : num 0.169
+  ..@ CIUpper  : num 0.209
+  ..@ CIMin    : num -0.201
+  ..@ CIMax    : num 0.452
+  ..@ CIStep   : num 0.01
+  ..@ Valid    : num [1:89] 5 6 7 8 9 10 11 13 15 19 ...
+  ..@ ValidSNPs: chr [1:89] "rs10756571" "rs10758593" "rs10761240" "rs10800992" ...
+  ..@ Pvalue   : num 1.58e-34
+  ..@ Alpha    : num 0.05
+  ..@ SNPs     : int 158
